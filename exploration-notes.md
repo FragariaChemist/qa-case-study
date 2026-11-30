@@ -86,9 +86,16 @@ Ideas to try:
 - Add from the list, Remove from the product page (and the other way round)
 - Sort the list after adding; do the buttons still match?
 
+Run 2026-11-30, Edge.
+
 | # | What I tried | What happened | My take |
 |---|---|---|---|
-| 1 | | | |
+| 1 | Added 3 items from the product list | Cart number went to 3; all 3 items listed on the cart page | Looks OK |
+| 2 | Removed 1 item from the list | Cart number dropped; that item's product page shows "Add to cart"; cart page correct | Looks OK |
+| 3 | Added from the list, removed on the product page (and the other way round) | Buttons, cart number and cart page all stayed in sync | Looks OK |
+| 4 | Sorted Price (high to low) with 2 items in the cart | Remove buttons stayed on the right items | Looks OK |
+
+**Result:** the list and product page buttons agree with each other and with the cart. This is the baseline for the other users.
 
 ## Charter A: `problem_user` (45 min)
 
