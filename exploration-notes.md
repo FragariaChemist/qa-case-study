@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-11-30):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7 are logged with screenshots and checked in Edge and Firefox; questions are #4-#6. Session 2 is planned below (warm-up plus Charters A-D). Next: run the warm-up (product list buttons as `standard_user`), then Charters A-D, then write the formal test cases.
+> **Where we left off (2026-11-30):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, and Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Next: Charter B (`error_user`, with DevTools Console open), then Charters C and D, then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
 Session 1, 2026-11-23. Kristina's first-look notes, kept close to her own words.
