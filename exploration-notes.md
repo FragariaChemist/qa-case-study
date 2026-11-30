@@ -136,6 +136,11 @@ Run 2026-11-30, Edge (InPrivate, `standard_user` open alongside).
 
 **Firefox recheck (2026-11-30):** every bug above behaves the same in Firefox (same photos, same wrong links and ITEM NOT FOUND page, sort does nothing, Bolt T-Shirt can't be added, Remove does nothing on the list, phantom item survives logout, Last Name writes into First Name, empty order completes as `standard_user`).
 
+**Logged as GitHub Issues (2026-11-30):**
+- Critical: #8 (3 products can't be added anywhere, rows 10 and 13), #9 (Last Name writes into First Name, rows 16 and 19)
+- High: #10 (wrong links, rows 2 and 8), #11 (phantom item stuck in the cart, rows 4-7), #12 (Remove only works on the cart page, rows 11, 12 and 14)
+- Medium: #13 (same dog photo, row 1), #14 (ITEM NOT FOUND page, row 3), #15 (sorting does nothing, row 9), #16 (empty order can be placed, all users, rows 17 and 18)
+
 ## Charter B: `error_user` (45 min)
 
 **Charter:** Explore cart and checkout as `error_user` to find which actions fail, and whether the site tells the customer something went wrong.
