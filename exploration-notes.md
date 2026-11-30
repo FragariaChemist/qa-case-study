@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-11-25):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7 are logged with screenshots and checked in Edge and Firefox; questions are #4-#6. Next: Session 2, exploring as `problem_user`, `error_user`, `performance_glitch_user` and `visual_user`, then write the formal test cases.
+> **Where we left off (2026-11-30):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7 are logged with screenshots and checked in Edge and Firefox; questions are #4-#6. Session 2 is planned below (warm-up plus Charters A-D). Next: run the warm-up (product list buttons as `standard_user`), then Charters A-D, then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
 Session 1, 2026-11-23. Kristina's first-look notes, kept close to her own words.
@@ -70,6 +70,86 @@ Session 1, 2026-11-23. Kristina's first-look notes, kept close to her own words.
 - Zip code accepts letters, and they print on the receipt ("abc"). Is any format expected?
 - Logged-out message shows a technical path ("/inventory.html") and turns the fields red although the user typed nothing wrong. Suggest plain wording like "Please log in to continue."
 
-## Still to explore (Session 2)
-- `problem_user`, `error_user`, `performance_glitch_user`, `visual_user`
-- Add to cart / Remove from the product list page (so far tested from the product page)
+# Session 2: the other test users
+
+Planned 2026-11-27. Main browser Edge; recheck anything odd in Firefox before logging it.
+
+**How each session works:** log in as the user and walk the same path as Session 1 (login, product list, product page, cart, checkout, receipt, menu, logout). Anything that differs from `standard_user` goes in the table. To compare side by side, keep `standard_user` logged in in a normal Edge window and the test user in an InPrivate window (Ctrl+Shift+N), since each window keeps its own login.
+
+## Warm-up: product list buttons (`standard_user`, 10 min)
+
+**Charter:** Explore Add to cart and Remove *on the product list page* to find out whether they match what the product page does. This fills the gap from Session 1 and sets the baseline for the other users.
+
+Ideas to try:
+- Add two or three items from the list; check the cart number and the cart page
+- Remove one from the list; does the product page agree, and the cart?
+- Add from the list, Remove from the product page (and the other way round)
+- Sort the list after adding; do the buttons still match?
+
+| # | What I tried | What happened | My take |
+|---|---|---|---|
+| 1 | | | |
+
+## Charter A: `problem_user` (45 min)
+
+**Charter:** Explore the whole shopping path as `problem_user` to find which features break compared with `standard_user`.
+
+Ideas to try:
+- Product photos and names: does each one open the right item?
+- Sorting: does every option actually sort?
+- Add to cart and Remove, from both the list and the product page
+- Checkout form: type in each field and check what you typed is what shows
+- Do the overview page and receipt show the right item, price and total?
+
+| # | What I tried | What happened | My take |
+|---|---|---|---|
+| 1 | | | |
+
+## Charter B: `error_user` (45 min)
+
+**Charter:** Explore cart and checkout as `error_user` to find which actions fail, and whether the site tells the customer something went wrong.
+
+Ideas to try:
+- Every button once: Add to cart, Remove, sort, Checkout, Continue, Finish
+- When something does nothing, is there a message, or does it fail silently?
+- Open DevTools (F12) > Console and note any red errors that appear when a button fails
+- Can the customer still finish an order some other way (the workaround decides the severity)?
+
+| # | What I tried | What happened | My take |
+|---|---|---|---|
+| 1 | | | |
+
+## Charter C: `performance_glitch_user` (30 min)
+
+**Charter:** Explore the main path as `performance_glitch_user` to find which steps are slow, how slow, and whether anything breaks while waiting.
+
+Ideas to try:
+- Time each step with a stopwatch (or DevTools > Network, "Finish" time at the bottom): login, opening a product, cart, checkout, Finish, logout. Time the same steps as `standard_user` to compare
+- Click a button twice while the page is still loading; does it add the item twice or break?
+- Press Back or refresh during a slow load
+- Is there any sign that something is loading, or does the page just look frozen?
+
+These timings also set the wait times for the Playwright tests later.
+
+| # | What I tried | What happened | My take |
+|---|---|---|---|
+| 1 | | | |
+
+## Charter D: `visual_user` (30 min)
+
+**Charter:** Compare each page as `visual_user` side by side with `standard_user` to find what looks wrong or out of place.
+
+Ideas to try:
+- Go page by page, side by side: logo, product photos, prices, buttons, cart icon, menu
+- Check that prices and names match between the two users, not only how they look
+- Resize the window narrower and wider; does anything overlap or move oddly?
+- Take a screenshot of each difference you find (needed for the Issue anyway)
+
+| # | What I tried | What happened | My take |
+|---|---|---|---|
+| 1 | | | |
+
+## Session 2 wrap-up
+- Bugs found (log as GitHub Issues with severity, after the Firefox recheck):
+- Questions for the product owner:
+- Ideas for written test cases:
