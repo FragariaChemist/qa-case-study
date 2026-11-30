@@ -129,6 +129,10 @@ Run 2026-11-30, Edge (InPrivate, `standard_user` open alongside).
 | 15 | Cart page with several items | Names and prices correct | Looks OK |
 | 16 | Checkout: typed a first name, then moved to Last Name and typed | Each letter typed in Last Name replaces the whole First Name (only the last letter shows there); Last Name stays empty | **Bug (critical):** last name can't be entered, so checkout can't continue. No one can complete an order as `problem_user` |
 | 17 | Reset, added only the phantom item, opened the (empty) cart, clicked Checkout | Checkout page opens | **Possible bug:** checkout starts with an empty cart. Then blocked by row 16 |
+| 18 | Same as row 17, as `standard_user` | Completes a whole order with an empty cart | **Bug (all users, not just `problem_user`):** an order can be placed with nothing in it |
+| 19 | Clicked straight into Last Name (First Name empty) and typed | Letters still go into First Name | Confirms row 16 doesn't depend on typing First Name first |
+| 20 | Menu: All Items, Logout, browser Back after logout | All the same as `standard_user` in Session 1 | Looks OK |
+| 21 | "Back to products" link on a product page | Returns to the list | Looks OK |
 
 ## Charter B: `error_user` (45 min)
 
