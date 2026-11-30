@@ -134,6 +134,8 @@ Run 2026-11-30, Edge (InPrivate, `standard_user` open alongside).
 | 20 | Menu: All Items, Logout, browser Back after logout | All the same as `standard_user` in Session 1 | Looks OK |
 | 21 | "Back to products" link on a product page | Returns to the list | Looks OK |
 
+**Firefox recheck (2026-11-30):** every bug above behaves the same in Firefox (same photos, same wrong links and ITEM NOT FOUND page, sort does nothing, Bolt T-Shirt can't be added, Remove does nothing on the list, phantom item survives logout, Last Name writes into First Name, empty order completes as `standard_user`).
+
 ## Charter B: `error_user` (45 min)
 
 **Charter:** Explore cart and checkout as `error_user` to find which actions fail, and whether the site tells the customer something went wrong.
