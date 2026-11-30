@@ -108,9 +108,27 @@ Ideas to try:
 - Checkout form: type in each field and check what you typed is what shows
 - Do the overview page and receipt show the right item, price and total?
 
+Run 2026-11-30, Edge (InPrivate, `standard_user` open alongside).
+
 | # | What I tried | What happened | My take |
 |---|---|---|---|
-| 1 | | | |
+| 1 | Compared the product list with `standard_user` | Every product photo is the same picture of a dog. Names and prices look the same | **Bug:** customers can't see what they're buying |
+| 2 | Clicked product names and photos on the list | Each opens a *different* item. E.g. Backpack (name or photo) opens the Fleece Jacket. On the page that opens, the photo matches that (wrong) item | **Bug:** links go to the wrong product |
+| 3 | Clicked the Fleece Jacket (name or photo) | Opens an "ITEM NOT FOUND" page (`/inventory-item.html?id=6`): dog photo, a description that reads like a phone recording ("your call could not be completed as dialled... 4 T 1"), and price "$√-1" | **Bug:** broken link to a non-existent item, and the page shows nonsense instead of a proper "not found" message |
+| 4 | Add to cart on the ITEM NOT FOUND page, then opened the cart | Cart number went up, but the cart page is empty | **Bug:** you can add an item that doesn't exist; cart number and cart disagree |
+| 5 | Remove on the ITEM NOT FOUND page | Nothing happens; cart number stays. Back on the list, no item shows a Remove button | **Bug:** the phantom item can't be removed, so the cart number is stuck |
+| 6 | Menu > Reset App State, to clear the stuck number | Cart number clears | Reset App State looks like a testing aid, not something a customer would use. As a customer, there's no way to clear the stuck number |
+| 7 | Logged out and back in as `problem_user` | Cart number still shows | The stuck number survives logout; confirms **high** severity |
+| 8 | Clicked each product name to map where it goes | Backpack → Fleece Jacket; Bolt T-Shirt → Onesie; Onesie → Red T-Shirt; Bike Light → Bolt T-Shirt; Fleece Jacket → ITEM NOT FOUND; Red T-Shirt → Backpack | Full map for the wrong-link bug (row 2). No item opens its own page |
+| 9 | Each of the 4 sort options | The dropdown opens; clicking an option closes it, but the option isn't selected and the list doesn't re-sort | **Bug:** sorting doesn't work at all |
+| 10 | Add to cart on all 6 from the list | Works for Backpack, Onesie, Bike Light. Does nothing for Bolt T-Shirt, Fleece Jacket, Red T-Shirt | **Bug:** half the products can't be added from the list |
+| 11 | Remove on the list for the 3 added items | Does nothing for all 3 | **Bug:** can't remove anything from the list |
+| 12 | Remove on the cart page | Works | Workaround for row 11 |
+| 13 | Add to cart on the product pages of Bolt T-Shirt, Fleece Jacket and Red T-Shirt | Does nothing on all 3 | **Bug (critical):** 3 of the 6 products can't be bought at all |
+| 14 | Remove on a product page (Onesie) | Does nothing. The list page does show Remove for the Onesie, so the add itself registered | **Bug:** Remove doesn't work on the product page either; only the cart page can remove |
+| 15 | Cart page with several items | Names and prices correct | Looks OK |
+| 16 | Checkout: typed a first name, then moved to Last Name and typed | Each letter typed in Last Name replaces the whole First Name (only the last letter shows there); Last Name stays empty | **Bug (critical):** last name can't be entered, so checkout can't continue. No one can complete an order as `problem_user` |
+| 17 | Reset, added only the phantom item, opened the (empty) cart, clicked Checkout | Checkout page opens | **Possible bug:** checkout starts with an empty cart. Then blocked by row 16 |
 
 ## Charter B: `error_user` (45 min)
 
