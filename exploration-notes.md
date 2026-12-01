@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-01):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, console screenshots are in `screenshots/charter-b/` and linked in the issues, except for the missing Last Name check, which still needs its screenshots. Still to do: a Firefox recheck. Next: Charters C (`performance_glitch_user`) and D (`visual_user`), then write the formal test cases.
+> **Where we left off (2026-12-01):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues. Next: a Firefox recheck of Charter B (#17-#23), then Charters C (`performance_glitch_user`) and D (`visual_user`), then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
