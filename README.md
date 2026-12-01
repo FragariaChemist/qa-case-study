@@ -13,8 +13,9 @@ Some findings go beyond the deliberately broken users. They affect the normal `s
 
 ## What's here
 - [Test plan](test-plan.md): purpose, scope, approach, and how bugs are tracked
-- [Exploration notes](exploration-notes.md): exploratory testing sessions and what I found
+- [Exploration notes](exploration-notes.md): exploratory testing sessions and charters (focused missions, one per test user), and what I found. It starts with a summary of how the testing is organized
 - Bugs are logged as [GitHub Issues](../../issues)
+- [Screenshots](screenshots/) of the findings, one folder per session or charter
 
 ## Coming next
 - Written test cases for login, cart, checkout and logout
