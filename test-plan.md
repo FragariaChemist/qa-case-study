@@ -35,8 +35,8 @@ Test this online store so that its customers can log in, browse the products, ch
 Testing combines three methods, each suited to a different job.
 
 ### Exploratory testing (manual)
-- Time-boxed sessions of 30 to 45 minutes, each with a short goal (a "charter"). For example: "Explore checkout as `problem_user` to find where it behaves differently from `standard_user`."
-- Notes are kept in a table: what I tried, what happened, my take. Session 1 is in `exploration-notes.md`.
+- Testing is done in sessions. Session 1 is a general first look. Session 2 is split into charters, each a time-boxed mission of 30 to 45 minutes with a short goal. For example: "Explore checkout as `problem_user` to find where it behaves differently from `standard_user`."
+- Notes are kept in a table: what I tried, what happened, my take. Everything is in `exploration-notes.md`, which starts with a summary of how sessions and charters fit together.
 - Finds the unexpected, and gives the written test cases their starting point.
 
 ### Written test cases (manual)

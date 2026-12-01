@@ -1,8 +1,27 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-11-30):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, and Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Next: Charter B (`error_user`, with DevTools Console open), then Charters C and D, then write the formal test cases.
+> **Where we left off (2026-12-01):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, console screenshots are in `screenshots/charter-b/` and linked in the issues, except for the missing Last Name check, which still needs its screenshots. Still to do: a Firefox recheck. Next: Charters C (`performance_glitch_user`) and D (`visual_user`), then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
+
+## How the testing is organized
+
+- **Session:** a block of testing time.
+- **Charter:** a short, focused mission inside a session (30 to 45 minutes), with one test user and one goal, for example "explore cart and checkout as `error_user` to find which actions fail". Each charter has its own table below: what I tried, what happened, my take.
+
+| Session | What it covered | Findings |
+|---|---|---|
+| Session 1 (2026-11-23) | General first look at login, cart and checkout with `standard_user` and `locked_out_user`. No charters | Bugs #1, #2, #3, #7. Questions #4-#6 |
+| Session 2, Charter A | `problem_user` | Bugs #8-#16 |
+| Session 2, Charter B | `error_user` | Bugs #17-#23 |
+| Session 2, Charter C | `performance_glitch_user` | Not started |
+| Session 2, Charter D | `visual_user` | Not started |
+
+Where to find things:
+- Bugs and questions are [GitHub Issues](../../issues), labelled `bug` or `question`, plus a severity label (Critical, High, Medium, Low). Severity is based on what the customer can still do. See section 7 of the [test plan](test-plan.md).
+- Screenshots are in the `screenshots/` folder, one subfolder per session or charter.
+- A **bug** is something that clearly fails. A **question** is something that might be intended and needs an answer from the product owner.
+
 Session 1, 2026-11-23. Kristina's first-look notes, kept close to her own words.
 
 ## Login page
@@ -153,7 +172,34 @@ Ideas to try:
 
 | # | What I tried | What happened | My take |
 |---|---|---|---|
-| 1 | | | |
+| 1 | Add to cart on the list page: Sauce Labs Bolt T-Shirt | Button did nothing. No message on the page. Console: red `Uncaught Error: Failed to add item to the cart.` | Silent failure: the customer isn't told. Need to check for a workaround (product page) |
+| 2 | Add to cart on the list page: Sauce Labs Fleece Jacket | Same: nothing happens, same console error | Same as row 1 |
+| 3 | Add to cart on the list page: Test.allTheThings() T-Shirt (Red) | Same: nothing happens, same console error | Same as row 1. Three of six products fail the same way |
+| 4 | Add to cart on the list page: Backpack, Bike Light, Onesie | All three added, correct items in the cart | Works. Only 3 of 6 products are affected |
+| 5 | Add to cart from the product page: Bolt T-Shirt, Fleece Jacket, Red T-Shirt | All three fail the same way: nothing happens, no message. Console: `Uncaught Error: Failed to add item to the cart.` | No workaround on the product page, so these 3 products can't be bought at all |
+| 6 | Opened a product page by clicking an item's image or name on the list | Console shows red `Error: This component failed to render!` on every product page load. Page looks fine visually | Hidden error: nothing visible to the customer. Low impact unless it shows up later. Need to check if it happens for `standard_user` too |
+| 7 | Remove on the list page: all 3 items in the cart (Backpack, Bike Light, Onesie) | Nothing happens on any of them. Button stays "Remove", badge stays at 3, item stays in the cart. Console: red `Uncaught Error: Failed to remove item from cart.` (3 errors) | Silent failure. Need to check if Remove works from the cart page or the product page |
+| 8 | Remove on the cart page | Works: item removed, badge drops, and the list page shows "Add to cart" again | Workaround exists, so the list-page failure is High, not Critical |
+| 9 | Remove on a product page (item already in the cart) | Nothing happens. Badge unchanged, item stays in the cart. Console: red `Failed to remove item from cart.` | Same silent failure as the list page. Only the cart page works for Remove |
+| 10 | Sort dropdown: tried the options (Name A-Z / Z-A, Price low-high / high-low) | The dropdown opens, but choosing any option shows a browser popup: "Sorting is broken! This error has been reported to Backtrace." No option reorders the list | The only failure so far that shows the customer a message, but it is developer wording and "Backtrace" means nothing to a shopper. Sorting can't be used at all, no workaround |
+| 11 | Checkout form: typed in Last Name | Typed text doesn't appear in the field. Console: red `Uncaught TypeError: Cannot read properties of undefined (reading 'value')` at `onChange` (4 errors). Zip/Postal Code takes text normally | Silent failure. Last Name is a required field, so this may block checkout entirely. Need to check First Name, Continue with Last Name empty, and whether pasting works |
+| 12 | Last Name: pasted a name, and tried entering it before and after the other fields | Paste fails the same way, same console error. Order of entry makes no difference: Last Name never accepts text | Last Name is permanently unusable, no workaround |
+| 13 | Continue with First Name and Zip filled in, Last Name empty | Goes through to the next step. No "Last Name is required" message | The required-field check is missing, so the customer can order without a last name. Possibly a side effect of the broken field. Check that `standard_user` gets the message |
+| 14 | First Name: typed letters and numbers | Accepts both | Probably intended on this practice site, but a real store would reject digits in a name. Log as a question, not a bug. The same question applies to Last Name and Zip/Postal Code (what should each field accept?) |
+| 15 | Checkout overview: Backpack, Bike Light, Onesie | Page shows item total 47.97, tax 3.84, total 51.81. Tax is 8% of 47.97, so the tax and grand total are consistent. Onesie price read as 9.99, which makes the items add up to 49.97, not 47.97 | **To verify:** Onesie is normally 7.99 (29.99 + 9.99 + 7.99 = 47.97). Compare the Onesie price on the list, product, cart and overview pages before calling this a bug. **Verified:** prices are correct (Onesie is 7.99, my misread), so no bug |
+| 16 | Clicked Finish | Nothing happens, no message. Console: red `Uncaught TypeError: Da.cesetRart is not a function` (2 errors) | The order can't be placed at all, with no message. No workaround yet (check Finish again, and from a fresh login) |
+| 17 | Retried Finish, then logged out and back in and tried again | Still fails the same way | No workaround: `error_user` can never complete an order. Critical |
+| 18 | `standard_user` comparison: opened product pages with Console open | No `This component failed to render!` error | Row 6 is specific to `error_user`. Hidden error, no visible effect |
+| 19 | `standard_user` comparison: Continue with Last Name empty | Shows "Last Name is required" | Confirms row 13: `error_user` skips the required-field check, so an order can go through with no last name |
+| 20 | Logged out from the menu, logged back in as `error_user` | Logout works. The 3 items are still in the cart | Looks correct: a cart that persists for a real user is normal (unlike the phantom item in Charter A, #11) |
+
+**Logged as GitHub Issues (2026-12-01):**
+- Critical: #17 (3 products can't be added to the cart, rows 1-5), #18 (Finish does nothing, so no order can be placed, rows 16-17)
+- High: #19 (Last Name can't be typed or pasted into, rows 11-12), #20 (Remove fails on the list and product pages, only the cart page works, rows 7-9)
+- Medium: #21 (sorting fails with a developer-style popup, row 10), #22 (no "Last Name is required" check, so the order proceeds with no last name, rows 13 and 19)
+- Low: #23 (`This component failed to render!` on every product page, `error_user` only, rows 6 and 18)
+- Question (not filed): what should First Name, Last Name and Zip accept? Row 14
+- Related to Charter A: #17 matches #8 and #20 matches #12 in symptom, but this is a different user. Not yet rechecked in Firefox
 
 ## Charter C: `performance_glitch_user` (30 min)
 
