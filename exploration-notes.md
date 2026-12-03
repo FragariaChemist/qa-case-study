@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Next: Charters C (`performance_glitch_user`) and D (`visual_user`), then write the formal test cases.
+> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Next: Charter D (`visual_user`), then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
@@ -217,7 +217,27 @@ These timings also set the wait times for the Playwright tests later.
 
 | # | What I tried | What happened | My take |
 |---|---|---|---|
-| 1 | | | |
+| 1 | Login as `performance_glitch_user` | About 4-5 s to the product list, no spinner or message, the page looks frozen | Slow with no sign of loading. `standard_user` takes under 0.1 s |
+| 2 | Product page, Add to cart, cart, Checkout, overview, Finish, logout | All instant, order accepted, cart cleared | Only the product list is slow |
+| 3 | Back to products (from a product page and from the order confirmation) | About 4-5 s each time, again with no loading indicator | Every list load is slow, not just login |
+| 4 | F5 on the product list | The screen goes white, the list returns after about 4-5 s | Same delay, and the blank white page makes it look worse |
+| 5 | Rapid Add to cart / Remove clicks | Works as intended, no duplicates | Nothing breaks from fast clicking |
+| 6 | Clicked repeatedly on Login, on Back to products (from a product page), and on the return link after completing an order | Each one stretches the wait for the product list from about 4 s to about 9 s | Repeated clicks stack the delay, so an impatient customer waits longer. Same effect on all three |
+
+**Timings (DevTools-style, scripted in Firefox, 3 runs each, 2026-12-03):**
+
+| Step | `standard_user` | `performance_glitch_user` |
+|---|---|---|
+| Login to product list | 0.07-0.08 s | **5.1 s** |
+| Product page, Add to cart, cart, Checkout, Continue, Finish | 0.05-0.08 s each | 0.05-0.09 s each |
+| Back to products | 0.05-0.10 s | **5.05-5.10 s** |
+| F5 on the product list | 0.2-0.7 s | **5.25-5.28 s** |
+| Logout | instant by hand | instant by hand (the script read about 1 s for both users, probably the menu animation) |
+
+**For the Playwright tests:** use a 10 s timeout for anything that loads the product list (double the measured 5 s, and it covers the stacked 9 s case). Everything else can use the default wait.
+
+**Logged as GitHub Issues (2026-12-03):**
+- Medium: #24 (product list takes about 4-5 s to load with no loading indicator, rows 1, 3, 4, 6)
 
 ## Charter D: `visual_user` (30 min)
 
