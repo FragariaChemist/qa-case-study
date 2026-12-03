@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-01):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues. Next: a Firefox recheck of Charter B (#17-#23), then Charters C (`performance_glitch_user`) and D (`visual_user`), then write the formal test cases.
+> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Next: Charters C (`performance_glitch_user`) and D (`visual_user`), then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
@@ -199,7 +199,9 @@ Ideas to try:
 - Medium: #21 (sorting fails with a developer-style popup, row 10), #22 (no "Last Name is required" check, so the order proceeds with no last name, rows 13 and 19)
 - Low: #23 (`This component failed to render!` on every product page, `error_user` only, rows 6 and 18)
 - Question (not filed): what should First Name, Last Name and Zip accept? Row 14
-- Related to Charter A: #17 matches #8 and #20 matches #12 in symptom, but this is a different user. Not yet rechecked in Firefox
+- Related to Charter A: #17 matches #8 and #20 matches #12 in symptom, but this is a different user.
+
+**Firefox recheck (2026-12-03):** all seven bugs (#17-#23) behave the same in Firefox as in Edge: 3 products can't be added, Finish does nothing, Last Name can't be typed in, Remove fails on the list and product pages, sort shows the Backtrace popup, no "Last Name is required" check, and the `This component failed to render!` console error on product pages. Checked by hand; a scripted run gave the same results as extra confirmation.
 
 ## Charter C: `performance_glitch_user` (30 min)
 
