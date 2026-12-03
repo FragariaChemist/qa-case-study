@@ -11,6 +11,31 @@ Some findings go beyond the deliberately broken users. They affect the normal `s
 - Login error messages are cut off (#3, and #7 in Firefox)
 - The error icon covers Edge's show-password button (#1)
 
+## Results so far
+Exploratory testing covered all six Sauce Demo test users in Edge, with the bugs also checked in Firefox. It found **27 bugs and 3 questions**, all logged as [GitHub Issues](../../issues).
+
+| Severity | Bugs | What it means |
+|---|---|---|
+| Critical | 4 | The customer can't buy, or is charged wrongly |
+| High | 6 | A main feature fails, but there is a workaround |
+| Medium | 10 | Works incorrectly in a way customers would notice |
+| Low | 7 | Cosmetic or minor |
+
+| Test user | What I looked at | Bugs |
+|---|---|---|
+| `standard_user`, `locked_out_user` | A general first look at login, cart and checkout | 4, plus 3 questions |
+| `problem_user` | The whole shopping path | 9 |
+| `error_user` | Cart and checkout, and which failures show a message | 7 |
+| `performance_glitch_user` | How slow each step is | 1 |
+| `visual_user` | Every page side by side with `standard_user`, at four window sizes | 6 |
+
+`problem_user`'s count includes [#16](../../issues/16), an order placed with an empty cart, which affects every user.
+
+The most serious findings:
+- [#18](../../issues/18): `error_user` can never place an order. Finish does nothing and shows no message
+- [#8](../../issues/8) and [#17](../../issues/17): three of the six products can't be added to the cart (`problem_user` and `error_user`)
+- [#25](../../issues/25): `visual_user` sees wrong prices on the product list that change on every load, while the cart charges the real price
+
 ## What's here
 - [Test plan](test-plan.md): purpose, scope, approach, and how bugs are tracked
 - [Exploration notes](exploration-notes.md): exploratory testing sessions and charters (focused missions, one per test user), and what I found. It starts with a summary of how the testing is organized
