@@ -270,6 +270,24 @@ Screenshots are in `screenshots/charter-d/`. Found by hand and from a screen rec
 - Low: #27 (cart icon out of place on every page and drifts to the center on narrow windows, row 5), #28 (Bolt T-Shirt and Fleece Jacket names indented, row 6), #29 (Red T-Shirt button sticks out of its card, row 7). Logged as separate issues because each can be fixed and retested on its own
 
 ## Session 2 wrap-up
-- Bugs found (log as GitHub Issues with severity, after the Firefox recheck):
+- Bugs found in Session 2: 23, all logged as GitHub Issues (#8-#30). Charters A, B and D were rechecked in Firefox; Charter C was timed with a script.
+  - Critical (4): #8, #9 (`problem_user`), #17, #18 (`error_user`)
+  - High (6): #10, #11, #12 (`problem_user`), #19, #20 (`error_user`), #25 (`visual_user`)
+  - Medium (9): #13, #14, #15 (`problem_user`), #16 (all users), #21, #22 (`error_user`), #24 (`performance_glitch_user`), #26, #30 (`visual_user`)
+  - Low (4): #23 (`error_user`), #27, #28, #29 (`visual_user`)
 - Questions for the product owner:
+  - What should First Name, Last Name and Zip/Postal Code accept? Today First Name takes digits and Zip takes letters (Charter B row 14, and #5)
+  - When two products have the same price, how should they be ordered in the price sorts? Today the Bolt T-Shirt and Red T-Shirt (both $15.99) appear alphabetically, in the same order for low-to-high and high-to-low. Is that the intended rule?
+  - Is the 4-5 s product list load for `performance_glitch_user` intended? If so, should the page still show a loading indicator? (#24)
+  - Still open from Session 1: #4 (forms report only one missing field at a time), #5 (Zip accepts letters), #6 (logged-out message shows a technical path)
 - Ideas for written test cases:
+  - Add to cart and Remove from the list page, the product page and the cart page, for each of the six products and each user
+  - Checkout form: every required field empty one at a time, and the message shown; the order can't be placed with an empty cart (#16)
+  - Complete an order end to end and check the confirmation page
+  - Price consistency: the same price for each product on the list, the product page, the cart and the checkout overview, with item total, tax and total
+  - Sorting: all four options, including the tie order for price; a check that the sort changes the list order, not only that the dropdown opens
+  - Cart persistence over logout and login, and Reset App State
+  - Product photos and links: each product's list entry opens its own page with its own photo, name and price
+  - Console errors on the main path (add, remove, checkout, Finish) for each user
+  - Waits: a 10 s timeout for anything that loads the product list (Charter C); the default for everything else
+  - Layout at 1280 / 768 / 480 / 375 px wide: cart icon, Checkout button and Add to cart buttons in the right place
