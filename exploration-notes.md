@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is in progress: the product list is done (5 bugs, #25-#29); still to check: login page, product pages, cart, checkout, menu and window resizing. Then write the formal test cases.
+> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is complete: 6 bugs logged as #25-#30 (wrong list prices, dog photo, cart icon, indented names, protruding button, Checkout button on the cart page). Next: the Session 2 wrap-up, then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
@@ -255,18 +255,19 @@ Ideas to try:
 | 2 | Opened each product page | All six prices are correct | The list and the product pages disagree |
 | 3 | Added items from the list, then looked at the cart and overview (script) | The cart and overview use the real prices and the totals are correct ($47.97, tax $3.84, total $51.81) | The customer sees one price on the list and pays another. The wrong prices only affect the list |
 | 4 | Backpack photo on the list | Shows the dog photo, not the backpack. The product page shows the right photo. The other five photos are fine | One wrong photo, list only. Similar to #13 for `problem_user` |
-| 5 | Header on the product list | Cart icon sits lower and further left, on the edge of the header | Layout only, it still works. `standard_user` looks correct |
-| 6 | Product names on the product list | Bolt T-Shirt and Fleece Jacket names are indented compared with the other four | Layout only |
+| 5 | Cart icon on the product list, then on every other page, then with the window made narrow | Cart icon and badge sit about 29 px too low and about 246 px from the right edge on every page after login. On a narrow window the icon drifts toward the center of the page, where `standard_user` stays right-aligned | Layout only, it still works. Script confirmed it at 1280, 768, 480 and 375 px |
+| 6 | Product names on the product list | Bolt T-Shirt and Fleece Jacket names are indented compared with the other four. The script shows the text is right-aligned in its box | Layout only |
 | 7 | Add to cart buttons on the product list | The button on the Red T-Shirt is shifted right and sticks out past its card | Layout only, it can still be clicked |
+| 8 | Checkout button on the cart page, wide and narrow window | The button is at the top of the screen: top right corner on a wide window, and stretched across the whole top on a narrow one, covering the Swag Labs title. Still clickable | Medium: it works, but customers would notice and it covers the header. Continue Shopping is fine (it is full-width on narrow windows for `standard_user` too) |
+| 9 | Login page, product pages, menu, Your Information, checkout overview, confirmation page | Nothing differs from `standard_user` except the cart icon (row 5) | No further visual bugs. Script compared position, size, text, colours, fonts and images at 4 widths |
 
-Screenshots are in `screenshots/charter-d/`. Found from a screen recording, and reproduced with a script in Firefox 144.
-
-**Not yet checked in Charter D:** login page, product pages, cart, checkout, menu, and resizing the window.
+Screenshots are in `screenshots/charter-d/`. Found by hand and from a screen recording (Edge), and checked with a script in Firefox 144 at 1280, 768, 480 and 375 px. The script did not cover hover or focus states or animations.
 
 **Logged as GitHub Issues (2026-12-03):**
 - High: #25 (list prices wrong and changing on every load, rows 1-3)
 - Medium: #26 (Backpack shows a dog photo on the list, row 4)
-- Low: #27 (cart icon out of place, row 5), #28 (Bolt T-Shirt and Fleece Jacket names indented, row 6), #29 (Red T-Shirt button sticks out of its card, row 7). Logged as three issues because each can be fixed and retested on its own
+- Medium: #30 (Checkout button on the cart page is at the top of the screen and covers the header on narrow windows, row 8)
+- Low: #27 (cart icon out of place on every page and drifts to the center on narrow windows, row 5), #28 (Bolt T-Shirt and Fleece Jacket names indented, row 6), #29 (Red T-Shirt button sticks out of its card, row 7). Logged as separate issues because each can be fixed and retested on its own
 
 ## Session 2 wrap-up
 - Bugs found (log as GitHub Issues with severity, after the Firefox recheck):
