@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Next: Charter D (`visual_user`), then write the formal test cases.
+> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is in progress: the product list is done (3 bugs, #25-#27); still to check: login page, product pages, cart, checkout, menu and window resizing. Then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
@@ -251,7 +251,20 @@ Ideas to try:
 
 | # | What I tried | What happened | My take |
 |---|---|---|---|
-| 1 | | | |
+| 1 | Product list as `visual_user`, compared with `standard_user` | Every price differs from the real one, and the prices change on every load of the list. Some lose the second decimal digit, such as $69.6, $48.4 and $61.3 | Wrong prices on the page customers browse from |
+| 2 | Opened each product page | All six prices are correct | The list and the product pages disagree |
+| 3 | Added items from the list, then looked at the cart and overview (script) | The cart and overview use the real prices and the totals are correct ($47.97, tax $3.84, total $51.81) | The customer sees one price on the list and pays another. The wrong prices only affect the list |
+| 4 | Backpack photo on the list | Shows the dog photo, not the backpack. The product page shows the right photo. The other five photos are fine | One wrong photo, list only. Similar to #13 for `problem_user` |
+| 5 | Header and cards on the product list | Cart icon sits lower and further left. Bolt T-Shirt and Fleece Jacket names are indented. The Add to cart button on the Red T-Shirt sticks out past its card | Layout only, everything still works. `standard_user` looks correct |
+
+Screenshots are in `screenshots/charter-d/`. Found from a screen recording, and reproduced with a script in Firefox 144.
+
+**Not yet checked in Charter D:** login page, product pages, cart, checkout, menu, and resizing the window.
+
+**Logged as GitHub Issues (2026-12-03):**
+- High: #25 (list prices wrong and changing on every load, rows 1-3)
+- Medium: #26 (Backpack shows a dog photo on the list, row 4)
+- Low: #27 (product list layout shifted: cart icon, two names, one button, row 5)
 
 ## Session 2 wrap-up
 - Bugs found (log as GitHub Issues with severity, after the Firefox recheck):
