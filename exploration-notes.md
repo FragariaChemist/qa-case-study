@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is complete: 6 bugs logged as #25-#30 (wrong list prices, dog photo, cart icon, indented names, protruding button, Checkout button on the cart page). Next: the Session 2 wrap-up, then write the formal test cases.
+> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is complete: 6 bugs logged as #25-#30 (wrong list prices, dog photo, cart icon, indented names, protruding button, Checkout button on the cart page). Session 2 wrap-up is filled in but not finished. Still to do: (1) Reset App State, the menu and browser Back after logout for `error_user`, `performance_glitch_user` and `visual_user` (only `problem_user` was checked); (2) decide whether #24-#30 need a hand recheck in Firefox (they were only rechecked by script); (3) the checkout data sets from the test plan (special characters, spaces only, very long values) were not tried, so cover them in the written test cases. Then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
@@ -14,8 +14,8 @@ App: https://www.saucedemo.com (practice store built for testing)
 | Session 1 (2026-11-23) | General first look at login, cart and checkout with `standard_user` and `locked_out_user`. No charters | Bugs #1, #2, #3, #7. Questions #4-#6 |
 | Session 2, Charter A | `problem_user` | Bugs #8-#16 |
 | Session 2, Charter B | `error_user` | Bugs #17-#23 |
-| Session 2, Charter C | `performance_glitch_user` | Not started |
-| Session 2, Charter D | `visual_user` | Not started |
+| Session 2, Charter C | `performance_glitch_user` | Bug #24 |
+| Session 2, Charter D | `visual_user` | Bugs #25-#30 |
 
 Where to find things:
 - Bugs and questions are [GitHub Issues](../../issues), labelled `bug` or `question`, plus a severity label (Critical, High, Medium, Low). Severity is based on what the customer can still do. See section 7 of the [test plan](test-plan.md).
