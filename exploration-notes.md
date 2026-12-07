@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-03):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is complete: 6 bugs logged as #25-#30 (wrong list prices, dog photo, cart icon, indented names, protruding button, Checkout button on the cart page). Session 2 wrap-up is filled in but not finished. Still to do: (1) Reset App State, the menu and browser Back after logout for `error_user`, `performance_glitch_user` and `visual_user` (only `problem_user` was checked); (2) decide whether #24-#30 need a hand recheck in Firefox (they were only rechecked by script); (3) the checkout data sets from the test plan (special characters, spaces only, very long values) were not tried, so cover them in the written test cases. Then write the formal test cases.
+> **Where we left off (2026-12-07):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is complete: 6 bugs logged as #25-#30 (wrong list prices, dog photo, cart icon, indented names, protruding button, Checkout button on the cart page). The follow-up (menu and logout for `error_user`, `performance_glitch_user` and `visual_user`) is complete: bug #32 (the cart is shared between users on the same browser), question #31 (no sign of who is logged in), and a comment on #3 (affects all users, cut off only when logging out from the product list). Reset App State was left out as a testing aid. Session 2 wrap-up is filled in but not finished. Still to do: (1) decide whether #24-#30 need a hand recheck in Firefox (they were only rechecked by script), and check #32 in Firefox; (2) the checkout data sets from the test plan (special characters, spaces only, very long values) were not tried, so cover them in the written test cases. Then write the formal test cases.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
@@ -16,6 +16,7 @@ App: https://www.saucedemo.com (practice store built for testing)
 | Session 2, Charter B | `error_user` | Bugs #17-#23 |
 | Session 2, Charter C | `performance_glitch_user` | Bug #24 |
 | Session 2, Charter D | `visual_user` | Bugs #25-#30 |
+| Session 2, follow-up (2026-12-07) | Menu and logout for `error_user`, `performance_glitch_user`, `visual_user` | Bug #32, question #31 |
 
 Where to find things:
 - Bugs and questions are [GitHub Issues](../../issues), labelled `bug` or `question`, plus a severity label (Critical, High, Medium, Low). Severity is based on what the customer can still do. See section 7 of the [test plan](test-plan.md).
@@ -268,6 +269,39 @@ Screenshots are in `screenshots/charter-d/`. Found by hand and from a screen rec
 - Medium: #26 (Backpack shows a dog photo on the list, row 4)
 - Medium: #30 (Checkout button on the cart page is at the top of the screen and covers the header on narrow windows, row 8)
 - Low: #27 (cart icon out of place on every page and drifts to the center on narrow windows, row 5), #28 (Bolt T-Shirt and Fleece Jacket names indented, row 6), #29 (Red T-Shirt button sticks out of its card, row 7). Logged as separate issues because each can be fixed and retested on its own
+
+## Follow-up: menu and logout for the other users (20 min)
+
+**Charter:** Run the menu and logout checks from Session 1 as `error_user`, `performance_glitch_user` and `visual_user`, to find whether they behave like `standard_user` and `problem_user`.
+
+Known from Session 1 (`standard_user`), so check whether each user matches: after logout, browser Back shows a message that is cut off at the top and bottom (#3).
+
+**Reset App State is out of scope.** It is a testing aid, not something a customer would use, so it isn't checked here. #2 stays as logged from Session 1.
+
+Same four steps for each user, in Edge:
+1. **All Items:** from the cart page, Menu > All Items
+2. **About:** Menu > About, then browser Back
+3. **Cart after logout:** add items, Logout, log back in as the same user. Are the items still in the cart?
+4. **Back after logout:** Logout, then browser Back. Is access blocked? Is the message cut off?
+
+| # | User | What I tried | What happened | My take |
+|---|---|---|---|---|
+| 1 | `error_user` | Menu > All Items from the cart page | Opens the product list | Looks OK |
+| 2 | `error_user` | Menu > About, then Back | Back in the store, still logged in | Looks OK |
+| 3 | `error_user` | 2 items in the cart, Logout, log back in | Items still in the cart | Looks OK |
+| 4 | `error_user` | Logout, then browser Back | Stays on the login page. The message is cut off at the top and bottom | Access blocked correctly. Same as #3 |
+| 5 | `performance_glitch_user` | Menu > All Items from the cart page | The product list takes a while to show | Same slow list load as #24 |
+| 6 | `performance_glitch_user` | Menu > About, then Back | Product list loads at normal speed | Looks OK. Back skips the slow load, probably because the browser shows its cached copy of the page |
+| 7 | `performance_glitch_user` | Items in the cart, Logout, log back in | Items still in the cart | Looks OK |
+| 8 | `performance_glitch_user` | Logout, then browser Back | Stays on the login page. The message is cut off at the top and bottom | Access blocked correctly. Same as #3 |
+| 9 | `visual_user` | Menu > All Items from the cart page | Opens the product list | Looks OK |
+| 10 | `visual_user` | Menu > About, then Back | Back in the store, still logged in | Looks OK |
+| 11 | `visual_user` | Items in the cart, Logout, log back in | Items still in the cart | Looks OK |
+| 12 | `visual_user` | Logout from the cart page, then browser Back | Stays on the login page. Message reads "You can only access '/cart.html' when you are logged in." on 2 lines, not cut off | Access blocked correctly. Not cut off this time, see the note below the table |
+| 13 | `error_user`, then `performance_glitch_user`, `visual_user`, `standard_user` | Added 2 items as `error_user`, logged out, logged in as each of the other users | The same 2 items were in every user's cart | **Bug:** the cart belongs to the browser, not the user. Whoever logs in next on the same computer sees, and can order, the previous person's items. Logged as #32 (High), recording in `screenshots/session-2-followup/` |
+| 14 | All users | Looked for who I'm logged in as, on every page | No username or name shown anywhere | **Observation:** most sites show your name or login. Without it, a shared computer gives no sign that you're in someone else's account. Ties in with row 13. Logged as question #31 |
+
+**Is the logged-out message always cut off? (script, 2026-12-07):** It depends on the page you log out from, not on the user. Logged out from the product list, the message names `/inventory.html`, wraps to 3 lines and is cut off at the top and bottom. Logged out from the cart page, it names `/cart.html`, fits on 2 lines and shows in full. All five users behave the same way. Checked with a script in Edge at 1334 px wide for `standard_user`, `problem_user`, `error_user`, `performance_glitch_user` and `visual_user`, from both pages. Firefox was not run (its Playwright browser isn't installed). For #3: the box has a fixed height that fits 2 lines, so any longer page path will be cut off.
 
 ## Session 2 wrap-up
 - Bugs found in Session 2: 23, all logged as GitHub Issues (#8-#30). Charters A, B and D were rechecked in Firefox; Charter C was timed with a script.
