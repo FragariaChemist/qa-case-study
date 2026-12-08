@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-07):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is complete: 6 bugs logged as #25-#30 (wrong list prices, dog photo, cart icon, indented names, protruding button, Checkout button on the cart page). The follow-up (menu and logout for `error_user`, `performance_glitch_user` and `visual_user`) is complete: bug #32 (the cart is shared between users on the same browser), question #31 (no sign of who is logged in), and a comment on #3 (affects all users, cut off only when logging out from the product list). Reset App State was left out as a testing aid. Session 2 wrap-up is filled in but not finished. Firefox recheck by hand is complete (2026-12-07): #24-#30 and #32 all reproduce, and it found bug #33 (product photos stretch on narrow screens, all users, both browsers). Still to do: the checkout data sets from the test plan (special characters, spaces only, very long values) were not tried, so cover them in the written test cases. **Next step:** write the formal test cases in a new `test-cases.md` (ID, title, priority, preconditions, steps, expected result per step; see section 3 of the test plan). Start with a draft of the login cases (about 6-8) to agree the format, then cart, checkout (including the untried data sets) and logout. After that: run them in Edge, then the High-priority ones in Firefox, then automate the High-priority ones with Playwright.
+> **Where we left off (2026-12-07):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is complete: 6 bugs logged as #25-#30 (wrong list prices, dog photo, cart icon, indented names, protruding button, Checkout button on the cart page). The follow-up (menu and logout for `error_user`, `performance_glitch_user` and `visual_user`) is complete: bug #32 (the cart is shared between users on the same browser), question #31 (no sign of who is logged in), and a comment on #3 (affects all users, cut off only when logging out from the product list). Reset App State was left out as a testing aid. Session 2 wrap-up is finished (2026-12-08). Firefox recheck by hand is complete (2026-12-07): #24-#30 and #32 all reproduce, and it found bug #33 (product photos stretch on narrow screens, all users, both browsers). Still to do: the checkout data sets from the test plan (special characters, spaces only, very long values) were not tried, so cover them in the written test cases. **Next step:** write the formal test cases in `test-cases.md` (ID, title, priority, preconditions, steps, expected result per step; see section 3 of the test plan). Login cases LOGIN-01 to LOGIN-08 are drafted (2026-12-08) to agree the format. Next: cart, checkout (including the untried data sets) and logout. After that: run them in Edge, then the High-priority ones in Firefox, then automate the High-priority ones with Playwright.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
@@ -309,12 +309,16 @@ Same four steps for each user, in Edge:
 - New, #33 (Low): from about 480 px wide, the product photos on the list stretch sideways to about twice their width. Same for `standard_user` and `visual_user`, in Firefox and Edge. Wide windows are fine. Screenshots are in `screenshots/session-2-followup/`.
 
 ## Session 2 wrap-up
-- Bugs found in Session 2: 23, all logged as GitHub Issues (#8-#30). Charters A, B and D were rechecked in Firefox; Charter C was timed with a script.
+Session 2 is complete (2026-12-07).
+
+- Bugs found in Session 2: 25, all logged as GitHub Issues (#8-#30, #32, #33). Every one reproduces in both Edge and Firefox: Charters A and B were rechecked during the charters, and Charters C and D and the follow-up were rechecked by hand on 2026-12-07. Charter C was also timed with a script.
   - Critical (4): #8, #9 (`problem_user`), #17, #18 (`error_user`)
-  - High (6): #10, #11, #12 (`problem_user`), #19, #20 (`error_user`), #25 (`visual_user`)
+  - High (7): #10, #11, #12 (`problem_user`), #19, #20 (`error_user`), #25 (`visual_user`), #32 (all users: the cart is shared between users on the same browser)
   - Medium (9): #13, #14, #15 (`problem_user`), #16 (all users), #21, #22 (`error_user`), #24 (`performance_glitch_user`), #26, #30 (`visual_user`)
-  - Low (4): #23 (`error_user`), #27, #28, #29 (`visual_user`)
+  - Low (5): #23 (`error_user`), #27, #28, #29 (`visual_user`), #33 (all users: product photos stretch on narrow screens)
+- Not covered in Session 2, so it goes into the written test cases: the checkout data sets from the test plan (names with punctuation or accents, spaces only, very long values). Reset App State was left out on purpose as a testing aid; #2 stands as logged in Session 1.
 - Questions for the product owner:
+  - Logged in the follow-up: #31 (no sign of who is logged in, which matters more because of #32)
   - What should First Name, Last Name and Zip/Postal Code accept? Today First Name takes digits and Zip takes letters (Charter B row 14, and #5)
   - When two products have the same price, how should they be ordered in the price sorts? Today the Bolt T-Shirt and Red T-Shirt (both $15.99) appear alphabetically, in the same order for low-to-high and high-to-low. Is that the intended rule?
   - Is the 4-5 s product list load for `performance_glitch_user` intended? If so, should the page still show a loading indicator? (#24)
@@ -326,7 +330,9 @@ Same four steps for each user, in Edge:
   - Price consistency: the same price for each product on the list, the product page, the cart and the checkout overview, with item total, tax and total
   - Sorting: all four options, including the tie order for price; a check that the sort changes the list order, not only that the dropdown opens
   - Cart persistence over logout and login, and Reset App State
+  - The cart belongs to the user: log out, log in as a different user, and the cart is empty (#32)
   - Product photos and links: each product's list entry opens its own page with its own photo, name and price
   - Console errors on the main path (add, remove, checkout, Finish) for each user
   - Waits: a 10 s timeout for anything that loads the product list (Charter C); the default for everything else
-  - Layout at 1280 / 768 / 480 / 375 px wide: cart icon, Checkout button and Add to cart buttons in the right place
+  - Layout at 1280 / 768 / 480 / 375 px wide: cart icon, Checkout button and Add to cart buttons in the right place, product photos keep their shape (#33)
+  - Checkout data sets not tried yet: names with punctuation or accents, spaces only, very long values

@@ -10,16 +10,18 @@ Some findings go beyond the deliberately broken users. They affect the normal `s
 - Reset App State empties the cart but leaves "Remove" on the items (#2)
 - Login error messages are cut off (#3, and #7 in Firefox)
 - The error icon covers Edge's show-password button (#1)
+- The cart belongs to the browser, not the user: the next person to log in sees, and can order, the previous person's items (#32)
+- Product photos stretch out of shape on narrow screens (#33)
 
 ## Results so far
-Exploratory testing covered all six Sauce Demo test users in Edge, with the bugs also checked in Firefox. It found **27 bugs and 3 questions**, all logged as [GitHub Issues](../../issues).
+Exploratory testing covered all six Sauce Demo test users in Edge, with the bugs also checked in Firefox. It found **29 bugs and 4 questions**, all logged as [GitHub Issues](../../issues).
 
 | Severity | Bugs | What it means |
 |---|---|---|
 | Critical | 4 | The customer can't buy, or is charged wrongly |
-| High | 6 | A main feature fails, but there is a workaround |
+| High | 7 | A main feature fails, but there is a workaround |
 | Medium | 10 | Works incorrectly in a way customers would notice |
-| Low | 7 | Cosmetic or minor |
+| Low | 8 | Cosmetic or minor |
 
 | Test user | What I looked at | Bugs |
 |---|---|---|
@@ -28,6 +30,7 @@ Exploratory testing covered all six Sauce Demo test users in Edge, with the bugs
 | `error_user` | Cart and checkout, and which failures show a message | 7 |
 | `performance_glitch_user` | How slow each step is | 1 |
 | `visual_user` | Every page side by side with `standard_user`, at four window sizes | 6 |
+| All users except `locked_out_user` | Menu and logout follow-up, and switching users on the same browser | 2, plus 1 question |
 
 `problem_user`'s count includes [#16](../../issues/16), an order placed with an empty cart, which affects every user.
 
