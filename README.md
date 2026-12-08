@@ -12,15 +12,16 @@ Some findings go beyond the deliberately broken users. They affect the normal `s
 - The error icon covers Edge's show-password button (#1)
 - The cart belongs to the browser, not the user: the next person to log in sees, and can order, the previous person's items (#32)
 - Product photos stretch out of shape on narrow screens (#33)
+- Checkout accepts a name and zip code made only of spaces, and places the order (#34)
 
 ## Results so far
-Exploratory testing covered all six Sauce Demo test users in Edge, with the bugs also checked in Firefox. It found **29 bugs and 4 questions**, all logged as [GitHub Issues](../../issues).
+Exploratory testing covered all six Sauce Demo test users in Edge, with the bugs also checked in Firefox. It found **29 bugs and 4 questions**. Running the written test cases has found 1 more so far (#34), for **30 bugs** in all, all logged as [GitHub Issues](../../issues).
 
 | Severity | Bugs | What it means |
 |---|---|---|
 | Critical | 4 | The customer can't buy, or is charged wrongly |
 | High | 7 | A main feature fails, but there is a workaround |
-| Medium | 10 | Works incorrectly in a way customers would notice |
+| Medium | 11 | Works incorrectly in a way customers would notice |
 | Low | 8 | Cosmetic or minor |
 
 | Test user | What I looked at | Bugs |
