@@ -2,7 +2,7 @@
 
 App: https://www.saucedemo.com
 Author: Kristina
-Status: Draft, started 2026-12-08. Login (LOGIN-01 to 07), cart (CART-01 to 12) and checkout (CHECKOUT-01 to 13) drafted. Logout to follow.
+Status: Draft, started 2026-12-08. Login (LOGIN-01 to 07), cart (CART-01 to 12), checkout (CHECKOUT-01 to 13) and logout (LOGOUT-01 to 04) drafted.
 
 See section 3 of the [test plan](test-plan.md) for how these cases fit in with exploratory and automated testing.
 
@@ -467,7 +467,68 @@ All test users use the password `secret_sauce`.
 
 ## Logout
 
-To follow.
+**Common precondition for every logout case:** open a new InPrivate window (Private in Firefox) and log in as `standard_user`. The product list is showing.
+
+Logging out doesn't empty the cart. That's covered under [Cart](#cart): CART-09 (the same user gets their cart back) and CART-10 (the next user must not see it, #32).
+
+| ID | Title | Priority |
+|---|---|---|
+| LOGOUT-01 | Log out from the menu | High |
+| LOGOUT-02 | Back after logging out doesn't reopen the store | High |
+| LOGOUT-03 | Store pages can't be opened by typing their address after logging out | High |
+| LOGOUT-04 | Log out in the middle of checkout | Medium |
+
+### LOGOUT-01: Log out from the menu
+
+- **Priority:** High
+- **Preconditions:** common precondition
+
+| # | Step | Expected result |
+|---|---|---|
+| 1 | Click the menu button (three lines, top left) | The menu opens and lists Logout |
+| 2 | Click Logout | The login page opens: the address is `https://www.saucedemo.com/`, Username and Password are empty, and there's no message |
+
+### LOGOUT-02: Back after logging out doesn't reopen the store
+
+- **Priority:** High
+- **Preconditions:** common precondition, then Menu > Logout
+
+| # | Step | Expected result |
+|---|---|---|
+| 1 | Click the browser's Back button | The login page stays open, and the product list doesn't show. A message says you need to log in, and the whole message can be read |
+
+- **Known issues:** #3 (the message is cut off at the top and bottom, so step 1 fails). Question #6 (the message shows a technical page path and turns both fields red)
+
+### LOGOUT-03: Store pages can't be opened by typing their address after logging out
+
+- **Priority:** High
+- **Preconditions:** common precondition, then Menu > Logout
+- **Test data:** these addresses, each typed in the address bar after `https://www.saucedemo.com`
+
+| # | Step | Expected result |
+|---|---|---|
+| 1 | Go to `/inventory.html` (product list) | The login page opens instead, with a message saying you need to log in. The whole message can be read |
+| 2 | Go to `/inventory-item.html?id=4` (a product page) | Same as step 1 |
+| 3 | Go to `/cart.html` (cart) | Same as step 1 |
+| 4 | Go to `/checkout-step-one.html` (Your Information) | Same as step 1 |
+| 5 | Go to `/checkout-step-two.html` (overview) | Same as step 1 |
+| 6 | Go to `/checkout-complete.html` (order confirmation) | Same as step 1 |
+
+- **Known issues:** #3 (the message is cut off on every page except the cart, so steps 1, 2, 4, 5 and 6 fail. Access is blocked on all six). Question #6
+
+### LOGOUT-04: Log out in the middle of checkout
+
+- **Priority:** Medium
+- **Preconditions:** common precondition, then add Sauce Labs Backpack from the list, click the cart icon, click "Checkout", and type `Test` in First Name
+
+| # | Step | Expected result |
+|---|---|---|
+| 1 | Menu > Logout | The login page opens, with Username and Password empty |
+| 2 | Click the browser's Back button | The checkout page doesn't reopen. The login page stays open with a message saying you need to log in, and the whole message can be read |
+| 3 | Log in again as `standard_user` | The product list opens. The cart icon shows 1, and the Backpack shows "Remove" |
+| 4 | Click the cart icon, then "Checkout" | The cart lists the Backpack. The "Checkout: Your Information" page opens with every field empty: `Test` from before the logout isn't kept |
+
+- **Known issues:** #3 (the message in step 2 is cut off, so step 2 fails). Question #6
 
 ---
 
@@ -503,8 +564,12 @@ What to expect when a case is run as each of Sauce Demo's test users. The automa
 | CHECKOUT-06 Zip required | – | #9 | #19 | – | – |
 | CHECKOUT-12 Cancel on information page | – | – | – | – | – |
 | CHECKOUT-13 Cancel on overview | – | #9 | #19 | – | – |
+| LOGOUT-01 Log out from the menu | – | – | – | – | – |
+| LOGOUT-02 Back after logout | #3 | #3 | #3 | #3 | #3 |
+| LOGOUT-03 Store pages by address | #3 | #3 | #3 | #3 | #3 |
+| LOGOUT-04 Log out during checkout | #3 | #3 | #3 | #3 (slow, #24) | #3 |
 
-The checkout rows were checked by script on 2026-12-08, for all five users in Edge (`standard_user` in Firefox too). They match the table.
+The checkout rows were checked by script on 2026-12-08, for all five users in Edge (`standard_user` in Firefox too). They match the table. The logout rows were checked the same way on 2026-12-09, and they match too.
 
 For `problem_user`, #9 makes Last Name type into First Name, so any case that fills in the form fails there. For `error_user`, #19 stops anything being typed in Last Name. #22 lets the form continue without it, and then #18 stops Finish. CHECKOUT-01 also uses the Bolt T-Shirt, which these two users can't add to the cart at all (#8, #17), so for them the overview is empty before the form problems even start.
 
