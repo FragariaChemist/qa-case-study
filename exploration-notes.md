@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-07):** Test plan done (`test-plan.md`). Session 1 is complete: bugs #1, #2, #3 and #7, questions #4-#6. Session 2: the warm-up passed, Charter A (`problem_user`) is complete: 9 bugs logged as #8-#16 with screenshots, all rechecked in Firefox. Charter B (`error_user`) is complete: 7 bugs logged as #17-#23, screenshots are in `screenshots/charter-b/` and linked in the issues, all rechecked in Firefox. Charter C (`performance_glitch_user`) is complete: 1 bug logged as #24 (product list takes 4-5 s with no loading indicator), timings and a 10 s Playwright wait are in the Charter C section. Charter D (`visual_user`) is complete: 6 bugs logged as #25-#30 (wrong list prices, dog photo, cart icon, indented names, protruding button, Checkout button on the cart page). The follow-up (menu and logout for `error_user`, `performance_glitch_user` and `visual_user`) is complete: bug #32 (the cart is shared between users on the same browser), question #31 (no sign of who is logged in), and a comment on #3 (affects all users, cut off only when logging out from the product list). Reset App State was left out as a testing aid. Session 2 wrap-up is finished (2026-12-08). Firefox recheck by hand is complete (2026-12-07): #24-#30 and #32 all reproduce, and it found bug #33 (product photos stretch on narrow screens, all users, both browsers). Still to do: the checkout data sets from the test plan (special characters, spaces only, very long values) were not tried, so cover them in the written test cases. **Next step:** write the formal test cases in `test-cases.md` (ID, title, priority, preconditions, steps, expected result per step; see section 3 of the test plan). Login cases LOGIN-01 to LOGIN-07 cart cases CART-01 to CART-12 and checkout cases CHECKOUT-01 to CHECKOUT-13 are drafted (2026-12-08). The checkout cases were checked by script in Edge (all users) and Firefox (`standard_user`). That found bug #34: checkout accepts only spaces for name and zip code. Logout cases LOGOUT-01 to LOGOUT-04 are drafted and checked by script the same way (2026-12-09): no new bugs, but the logged-out message (#3) is cut off for every store page except the cart. A PDF receipt step ("Generate PDF order") is added to CHECKOUT-01 and CHECKOUT-10, and CHECKOUT-09 notes that the receipt for the spaces-only order (#34) has a blank Ship To (2026-12-09). Next: run them in Edge, then the High-priority ones in Firefox, then automate the High-priority ones with Playwright.
+> **Where we left off (2026-12-09):** Exploratory testing is complete. Session 1 and Session 2 (Charters A to D and a follow-up) found 29 bugs and 4 questions, all logged as GitHub Issues and rechecked in Firefox. The written test cases are drafted in [test-cases.md](test-cases.md): 36 cases for login, cart, checkout and logout. Checking them by script found bug #34. **Now:** running the written cases by hand in Edge. Login, cart and CHECKOUT-01 to 12 are done, and the run found question #35. **Next:** finish the Edge run (CHECKOUT-13 and logout), run the High-priority cases in Firefox, then automate the High-priority cases with Playwright.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
@@ -20,7 +20,7 @@ App: https://www.saucedemo.com (practice store built for testing)
 
 Where to find things:
 - Bugs and questions are [GitHub Issues](../../issues), labelled `bug` or `question`, plus a severity label (Critical, High, Medium, Low). Severity is based on what the customer can still do. See section 7 of the [test plan](test-plan.md).
-- Screenshots are in the `screenshots/` folder, one subfolder per session or charter.
+- Screenshots are in the `screenshots/` folder: one subfolder per session or charter, plus `test-cases/` for bugs found while checking the written test cases. Each file name starts with the number of the issue it belongs to.
 - A **bug** is something that clearly fails. A **question** is something that might be intended and needs an answer from the product owner.
 
 Session 1, 2026-11-23. Kristina's first-look notes, kept close to her own words.
@@ -316,7 +316,7 @@ Session 2 is complete (2026-12-07).
   - High (7): #10, #11, #12 (`problem_user`), #19, #20 (`error_user`), #25 (`visual_user`), #32 (all users: the cart is shared between users on the same browser)
   - Medium (9): #13, #14, #15 (`problem_user`), #16 (all users), #21, #22 (`error_user`), #24 (`performance_glitch_user`), #26, #30 (`visual_user`)
   - Low (5): #23 (`error_user`), #27, #28, #29 (`visual_user`), #33 (all users: product photos stretch on narrow screens)
-- Not covered in Session 2, so it goes into the written test cases: the checkout data sets from the test plan (names with punctuation or accents, spaces only, very long values). Reset App State was left out on purpose as a testing aid; #2 stands as logged in Session 1.
+- Not covered in Session 2, so it goes into the written test cases: the checkout data sets from the test plan (names with punctuation or accents, spaces only, very long values). Now covered by CHECKOUT-08 to CHECKOUT-10, which found #34. Reset App State was left out on purpose as a testing aid; #2 stands as logged in Session 1.
 - Questions for the product owner:
   - Logged in the follow-up: #31 (no sign of who is logged in, which matters more because of #32)
   - What should First Name, Last Name and Zip/Postal Code accept? Today First Name takes digits and Zip takes letters (Charter B row 14, and #5)
@@ -335,4 +335,4 @@ Session 2 is complete (2026-12-07).
   - Console errors on the main path (add, remove, checkout, Finish) for each user
   - Waits: a 10 s timeout for anything that loads the product list (Charter C); the default for everything else
   - Layout at 1280 / 768 / 480 / 375 px wide: cart icon, Checkout button and Add to cart buttons in the right place, product photos keep their shape (#33)
-  - Checkout data sets not tried yet: names with punctuation or accents, spaces only, very long values
+  - Checkout data sets not tried yet: names with punctuation or accents, spaces only, very long values (now CHECKOUT-08 to CHECKOUT-10)

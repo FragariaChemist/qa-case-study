@@ -15,7 +15,7 @@ Some findings go beyond the deliberately broken users. They affect the normal `s
 - Checkout accepts a name and zip code made only of spaces, and places the order (#34)
 
 ## Results so far
-Exploratory testing covered all six Sauce Demo test users in Edge, with the bugs also checked in Firefox. It found **29 bugs and 4 questions**. Checking the written test cases found 1 more bug (#34), for **30 bugs** in all. Everything is logged as [GitHub Issues](../../issues).
+Exploratory testing covered all six Sauce Demo test users in Edge, with the bugs also checked in Firefox. It found **29 bugs and 4 questions**. Checking the written test cases found 1 more bug (#34), and running them found 1 more question (#35), for **30 bugs and 5 questions** in all. Everything is logged as [GitHub Issues](../../issues).
 
 | Severity | Bugs | What it means |
 |---|---|---|
@@ -43,9 +43,10 @@ The most serious findings:
 ## What's here
 - [Test plan](test-plan.md): purpose, scope, approach, and how bugs are tracked
 - [Exploration notes](exploration-notes.md): exploratory testing sessions and charters (focused missions, one per test user), and what I found. It starts with a summary of how the testing is organized
+- [Test cases](test-cases.md): 36 written test cases for login, cart, checkout and logout, with a table of which known bug stops each case for each test user
 - Bugs are logged as [GitHub Issues](../../issues)
-- [Screenshots](screenshots/) of the findings, one folder per session or charter
+- [Screenshots](screenshots/) of the findings, one folder per session or charter. Each file name starts with its issue number
 
 ## Coming next
-- Written test cases for login, cart, checkout and logout
-- Automated tests with Playwright, run in Edge and Firefox
+- Run the written test cases by hand in Edge (in progress), then the High-priority ones in Firefox
+- Automated tests with Playwright for the High-priority cases, run in Edge and Firefox

@@ -135,6 +135,8 @@ All test users use the password `secret_sauce`.
 - Open a new InPrivate window (Private in Firefox), so the cart starts empty. Logging out doesn't empty the cart (#32), and Reset App State leaves stale buttons (#2), so neither of those gives a clean start.
 - Log in as `standard_user`. The product list is showing and the cart icon has no number.
 
+**The number on the cart icon** (top right of every page) is the total number of items in the cart. It's not the QTY column on the cart page, which shows how many of each product.
+
 **Products and prices** (from the cart and checkout pages, which use the real prices):
 
 | Product | Price |
@@ -169,7 +171,7 @@ All test users use the password `secret_sauce`.
 | # | Step | Expected result |
 |---|---|---|
 | 1 | Find Sauce Labs Backpack on the product list | It shows the price $29.99 and an "Add to cart" button |
-| 2 | Click "Add to cart" under the Backpack | The button changes to "Remove". The cart icon shows 1 |
+| 2 | Click "Add to cart" under the Backpack | The button changes to "Remove". The number on the cart icon shows 1 |
 | 3 | Click the cart icon | The cart page lists Sauce Labs Backpack, quantity 1, $29.99, and nothing else |
 
 ### CART-02: Add an item from its product page
@@ -180,8 +182,8 @@ All test users use the password `secret_sauce`.
 | # | Step | Expected result |
 |---|---|---|
 | 1 | Click the name Sauce Labs Bike Light on the product list | The Bike Light's own page opens, with its photo, description, $9.99 and "Add to cart" |
-| 2 | Click "Add to cart" | The button changes to "Remove". The cart icon shows 1 |
-| 3 | Click "Back to products" | The list shows "Remove" under the Bike Light. The cart icon still shows 1 |
+| 2 | Click "Add to cart" | The button changes to "Remove". The number on the cart icon shows 1 |
+| 3 | Click "Back to products" | The list shows "Remove" under the Bike Light. The number on the number on the cart icon still shows 1 |
 | 4 | Click the cart icon | The cart page lists Sauce Labs Bike Light, quantity 1, $9.99 |
 
 ### CART-03: All six products can be added, and the cart lists them at the right prices
@@ -201,8 +203,8 @@ All test users use the password `secret_sauce`.
 
 | # | Step | Expected result |
 |---|---|---|
-| 1 | Click the cart icon | The cart lists the Backpack and the Onesie. The cart icon shows 2 |
-| 2 | Click "Remove" next to the Onesie | The Onesie disappears from the cart. The Backpack stays. The cart icon shows 1 |
+| 1 | Click the cart icon | The cart lists the Backpack and the Onesie. The number on the cart icon shows 2 |
+| 2 | Click "Remove" next to the Onesie | The Onesie disappears from the cart. The Backpack stays. The number on the cart icon shows 1 |
 | 3 | Click "Continue Shopping" | On the list, the Onesie shows "Add to cart" and the Backpack shows "Remove" |
 
 ### CART-05: Remove an item on the product list
@@ -212,7 +214,7 @@ All test users use the password `secret_sauce`.
 
 | # | Step | Expected result |
 |---|---|---|
-| 1 | Click "Remove" under the Onesie on the list | The button changes back to "Add to cart". The cart icon shows 1 |
+| 1 | Click "Remove" under the Onesie on the list | The button changes back to "Add to cart". The number on the cart icon shows 1 |
 | 2 | Click the cart icon | The cart lists only the Backpack |
 
 ### CART-06: Remove an item on its product page
@@ -233,8 +235,8 @@ All test users use the password `secret_sauce`.
 
 | # | Step | Expected result |
 |---|---|---|
-| 1 | Click the cart icon, then "Continue Shopping" | The product list opens. The Backpack shows "Remove". The cart icon shows 1 |
-| 2 | Add Sauce Labs Bike Light, then click the cart icon | The cart lists the Backpack and the Bike Light. The cart icon shows 2 |
+| 1 | Click the cart icon, then "Continue Shopping" | The product list opens. The Backpack shows "Remove". The number on the cart icon shows 1 |
+| 2 | Add Sauce Labs Bike Light, then click the cart icon | The cart lists the Backpack and the Bike Light. The number on the cart icon shows 2 |
 
 ### CART-08: Sorting the list keeps the cart buttons on the right items
 
@@ -244,7 +246,7 @@ All test users use the password `secret_sauce`.
 | # | Step | Expected result |
 |---|---|---|
 | 1 | Choose "Price (high to low)" in the sort menu | The list is reordered, most expensive first: Fleece Jacket at the top, Onesie at the bottom |
-| 2 | Look at the buttons | Only the Backpack and the Onesie show "Remove". The cart icon still shows 2 |
+| 2 | Look at the buttons | Only the Backpack and the Onesie show "Remove". The number on the number on the cart icon still shows 2 |
 | 3 | Choose "Name (A to Z)" | The list goes back to alphabetical order. The Backpack and the Onesie still show "Remove" |
 
 ### CART-09: The cart is kept after logging out and back in as the same user
@@ -255,7 +257,7 @@ All test users use the password `secret_sauce`.
 | # | Step | Expected result |
 |---|---|---|
 | 1 | Menu > Logout | The login page opens |
-| 2 | Log in again as `standard_user` | The product list opens. The cart icon shows 2, and the Backpack and the Onesie show "Remove" |
+| 2 | Log in again as `standard_user` | The product list opens. The number on the cart icon shows 2, and the Backpack and the Onesie show "Remove" |
 | 3 | Click the cart icon | The cart lists the Backpack and the Onesie |
 
 ### CART-10: The cart belongs to the user: the next user starts with an empty cart
@@ -266,7 +268,7 @@ All test users use the password `secret_sauce`.
 
 | # | Step | Expected result |
 |---|---|---|
-| 1 | Add Sauce Labs Backpack and Sauce Labs Bike Light from the list | The cart icon shows 2 |
+| 1 | Add Sauce Labs Backpack and Sauce Labs Bike Light from the list | The number on the cart icon shows 2 |
 | 2 | Menu > Logout, then log in as `visual_user` | The product list opens. The cart icon has no number and every product shows "Add to cart" |
 | 3 | Click the cart icon | The cart is empty |
 
@@ -454,7 +456,7 @@ All test users use the password `secret_sauce`.
 
 | # | Step | Expected result |
 |---|---|---|
-| 1 | Type `Test` in First Name, then click "Cancel" | The cart page opens and still lists the Backpack. The cart icon shows 1 |
+| 1 | Type `Test` in First Name, then click "Cancel" | The cart page opens and still lists the Backpack. The number on the cart icon shows 1 |
 
 ### CHECKOUT-13: Cancel on the overview page keeps the cart
 
@@ -464,7 +466,7 @@ All test users use the password `secret_sauce`.
 | # | Step | Expected result |
 |---|---|---|
 | 1 | Fill in the valid data set and click "Continue" | The overview opens |
-| 2 | Click "Cancel" | The order isn't placed. The product list opens, and the cart icon still shows 1 |
+| 2 | Click "Cancel" | The order isn't placed. The product list opens, and the number on the cart icon still shows 1 |
 | 3 | Click the cart icon | The cart still lists the Backpack |
 
 ## Logout
@@ -527,7 +529,7 @@ Logging out doesn't empty the cart. That's covered under [Cart](#cart): CART-09 
 |---|---|---|
 | 1 | Menu > Logout | The login page opens, with Username and Password empty |
 | 2 | Click the browser's Back button | The checkout page doesn't reopen. The login page stays open with a message saying you need to log in, and the whole message can be read |
-| 3 | Log in again as `standard_user` | The product list opens. The cart icon shows 1, and the Backpack shows "Remove" |
+| 3 | Log in again as `standard_user` | The product list opens. The number on the cart icon shows 1, and the Backpack shows "Remove" |
 | 4 | Click the cart icon, then "Checkout" | The cart lists the Backpack. The "Checkout: Your Information" page opens with every field empty: `Test` from before the logout isn't kept |
 
 - **Known issues:** #3 (the message in step 2 is cut off, so step 2 fails). Question #6
