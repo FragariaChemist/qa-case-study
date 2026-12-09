@@ -315,7 +315,7 @@ All test users use the password `secret_sauce`.
 | CHECKOUT-07 | All fields empty | Medium |
 | CHECKOUT-08 | Names with punctuation and accents are accepted | Medium |
 | CHECKOUT-09 | Fields with only spaces are rejected | Medium |
-| CHECKOUT-10 | Very long values don't break the page | Low |
+| CHECKOUT-10 | Very long values don't break the page or the receipt | Low |
 | CHECKOUT-11 | Letters in the zip code | Low |
 | CHECKOUT-12 | Cancel on the information page goes back to the cart | Medium |
 | CHECKOUT-13 | Cancel on the overview page keeps the cart | Medium |
@@ -331,8 +331,9 @@ All test users use the password `secret_sauce`.
 | 2 | Click "Continue" | The "Checkout: Overview" page opens. It lists the Bolt T-Shirt, quantity 1, $15.99, with payment and shipping information |
 | 3 | Check the totals | Item total: $15.99. Tax: $1.28. Total: $17.27 |
 | 4 | Click "Finish" | The "Checkout: Complete!" page shows "Thank you for your order!". The cart icon has no number |
-| 5 | Click "Back Home" | The product list opens. Every product shows "Add to cart" |
-| 6 | Click the cart icon | The cart is empty |
+| 5 | Click "Generate PDF order" and open the downloaded PDF | An "Order Receipt" with today's date. Ship To: `Test Customer`, `12345`. Items: Sauce Labs Bolt T-Shirt, $15.99. Item total $15.99, Tax $1.28, Total $17.27 |
+| 6 | Click "Back Home" | The product list opens. Every product shows "Add to cart" |
+| 7 | Click the cart icon | The cart is empty |
 
 ### CHECKOUT-02: Totals are right with several items
 
@@ -419,20 +420,21 @@ All test users use the password `secret_sauce`.
 | 1 | Type one space in First Name, Last Name and Zip/Postal Code | The fields look empty |
 | 2 | Click "Continue" | The information page stays open with a "required" message, the same as for an empty field. A name made of spaces isn't a name |
 
-- **Known issues:** #34 (all users: the spaces are accepted, the overview opens, and Finish places the order, so step 2 fails). Found by script on 2026-12-08, in Edge and Firefox
+- **Known issues:** #34 (all users: the spaces are accepted, the overview opens, and Finish places the order, so step 2 fails). Found by script on 2026-12-08, in Edge and Firefox. The PDF receipt for that order has a blank Ship To: no name and no zip code (checked by script on 2026-12-09, Edge)
 
-### CHECKOUT-10: Very long values don't break the page
+### CHECKOUT-10: Very long values don't break the page or the receipt
 
 - **Priority:** Low
 - **Preconditions:** common precondition, with Sauce Labs Backpack in the cart
 - **Test data:** First Name and Last Name: 100 characters each (`Abcdefghij` typed 10 times). Zip/Postal Code: 25 digits (`1234567890123456789012345`)
-- **Checked by script on 2026-12-08** in Edge and Firefox: there's no length limit, the text scrolls inside each field, and the order completes. Passes
+- **Checked by script on 2026-12-08** in Edge and Firefox: there's no length limit, the text scrolls inside each field, and the order completes. The receipt step was checked on 2026-12-09 in Edge: the long names wrap onto extra lines and nothing is cut off. Passes
 
 | # | Step | Expected result |
 |---|---|---|
 | 1 | Paste the test data into the three fields | Either the full value is accepted, or the field stops at a set length. The text stays inside its field and nothing on the page overlaps |
 | 2 | Click "Continue" | Either the overview opens, or a message says which field is too long. No blank page or browser error |
 | 3 | If the overview opened, click "Finish" | "Thank you for your order!" |
+| 4 | Click "Generate PDF order" and open the downloaded PDF | Ship To shows the full names and zip code, as accepted in step 1. Long values wrap onto extra lines inside the page. Nothing is cut off and nothing overlaps the items or totals |
 
 ### CHECKOUT-11: Letters in the zip code
 
@@ -569,7 +571,7 @@ What to expect when a case is run as each of Sauce Demo's test users. The automa
 | LOGOUT-03 Store pages by address | #3 | #3 | #3 | #3 | #3 |
 | LOGOUT-04 Log out during checkout | #3 | #3 | #3 | #3 (slow, #24) | #3 |
 
-The checkout rows were checked by script on 2026-12-08, for all five users in Edge (`standard_user` in Firefox too). They match the table. The logout rows were checked the same way on 2026-12-09, and they match too.
+The checkout rows were checked by script on 2026-12-08, for all five users in Edge (`standard_user` in Firefox too). They match the table. The logout rows were checked the same way on 2026-12-09, and they match too. The CHECKOUT-01 receipt step was checked by script on 2026-12-09 in Edge, for the three users it passes for: the receipt is right for each.
 
 For `problem_user`, #9 makes Last Name type into First Name, so any case that fills in the form fails there. For `error_user`, #19 stops anything being typed in Last Name. #22 lets the form continue without it, and then #18 stops Finish. CHECKOUT-01 also uses the Bolt T-Shirt, which these two users can't add to the cart at all (#8, #17), so for them the overview is empty before the form problems even start.
 
