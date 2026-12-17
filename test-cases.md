@@ -183,7 +183,7 @@ All test users use the password `secret_sauce`.
 |---|---|---|
 | 1 | Click the name Sauce Labs Bike Light on the product list | The Bike Light's own page opens, with its photo, description, $9.99 and "Add to cart" |
 | 2 | Click "Add to cart" | The button changes to "Remove". The number on the cart icon shows 1 |
-| 3 | Click "Back to products" | The list shows "Remove" under the Bike Light. The number on the number on the cart icon still shows 1 |
+| 3 | Click "Back to products" | The list shows "Remove" under the Bike Light. The number on the cart icon still shows 1 |
 | 4 | Click the cart icon | The cart page lists Sauce Labs Bike Light, quantity 1, $9.99 |
 
 ### CART-03: All six products can be added, and the cart lists them at the right prices
@@ -246,7 +246,7 @@ All test users use the password `secret_sauce`.
 | # | Step | Expected result |
 |---|---|---|
 | 1 | Choose "Price (high to low)" in the sort menu | The list is reordered, most expensive first: Fleece Jacket at the top, Onesie at the bottom |
-| 2 | Look at the buttons | Only the Backpack and the Onesie show "Remove". The number on the number on the cart icon still shows 2 |
+| 2 | Look at the buttons | Only the Backpack and the Onesie show "Remove". The number on the cart icon still shows 2 |
 | 3 | Choose "Name (A to Z)" | The list goes back to alphabetical order. The Backpack and the Onesie still show "Remove" |
 
 ### CART-09: The cart is kept after logging out and back in as the same user

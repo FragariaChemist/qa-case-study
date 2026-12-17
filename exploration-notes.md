@@ -1,6 +1,6 @@
 # Exploration notes: Sauce Demo
 
-> **Where we left off (2026-12-09):** Exploratory testing is complete. Session 1 and Session 2 (Charters A to D and a follow-up) found 29 bugs and 4 questions, all logged as GitHub Issues and rechecked in Firefox. The written test cases are drafted in [test-cases.md](test-cases.md): 36 cases for login, cart, checkout and logout. Checking them by script found bug #34. **Now:** running the written cases by hand in Edge. Login, cart and CHECKOUT-01 to 12 are done, and the run found question #35. **Next:** finish the Edge run (CHECKOUT-13 and logout), run the High-priority cases in Firefox, then automate the High-priority cases with Playwright.
+> **Where we left off (2026-12-17):** Exploratory testing is complete. Session 1 and Session 2 (Charters A to D and a follow-up) found 29 bugs and 4 questions, all logged as GitHub Issues and rechecked in Firefox. The written test cases are drafted in [test-cases.md](test-cases.md): 36 cases for login, cart, checkout and logout. Checking them by script found bug #34. The [Edge run](test-run-edge.md) of the written cases is finished: 28 passed, 7 failed because of bugs already logged, and 1 has no verdict (question #5). It found question #35. **Next:** run the 22 High-priority cases in Firefox, then automate the High-priority cases with Playwright.
 
 App: https://www.saucedemo.com (practice store built for testing)
 
