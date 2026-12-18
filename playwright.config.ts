@@ -3,6 +3,10 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
+  // Sauce Demo is a shared public site and slows down under many browsers at
+  // once. Timeouts then look like failures, so stay gentle with it.
+  workers: 4,
+  timeout: 60_000,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {

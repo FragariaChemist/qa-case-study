@@ -117,6 +117,8 @@ All test users use the password `secret_sauce`.
 | 2 | Click Login | The login page stays open. Message: "Epic sadface: Sorry, this user has been locked out." |
 | 3 | Type `https://www.saucedemo.com/inventory.html` in the address bar and press Enter | The product list doesn't open. The login page shows a message that you must be logged in |
 
+- **Known issues:** #3 (at step 3 the message is cut off at the top and bottom. The step only asks for a message, so it still passes. Whether the whole message can be read is checked in LOGOUT-02 and LOGOUT-03)
+
 ### LOGIN-07: Closing the error message clears the error state
 
 - **Priority:** Medium
