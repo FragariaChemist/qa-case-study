@@ -45,9 +45,9 @@ The most serious findings:
 - [Exploration notes](exploration-notes.md): exploratory testing sessions and charters (focused missions, one per test user), and what I found. It starts with a summary of how the testing is organized
 - [Test cases](test-cases.md): 36 written test cases for login, cart, checkout and logout, with a table of which known bug stops each case for each test user
 - [Edge test run](test-run-edge.md): the written cases run by hand in Edge. 28 passed, 7 failed because of bugs already logged, and 1 has no verdict until a question is answered
+- [Firefox test run](test-run-firefox.md): the 22 High-priority cases run by hand in Firefox. 17 passed and 5 failed because of bugs already logged. No new findings
 - Bugs are logged as [GitHub Issues](../../issues)
 - [Screenshots](screenshots/) of the findings, one folder per session or charter. Each file name starts with its issue number
 
 ## Coming next
-- Run the 22 High-priority written test cases by hand in Firefox
 - Automated tests with Playwright for the High-priority cases, run in Edge and Firefox
