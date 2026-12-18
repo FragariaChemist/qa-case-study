@@ -1,0 +1,24 @@
+{
+  "name": "qa-case-study",
+  "version": "1.0.0",
+  "description": "Playwright tests for the Sauce Demo QA case study",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FragariaChemist/qa-case-study.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/FragariaChemist/qa-case-study/issues"
+  },
+  "homepage": "https://github.com/FragariaChemist/qa-case-study#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  },
+  "private": true
+}
