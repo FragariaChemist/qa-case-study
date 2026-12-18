@@ -1,7 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './support/fixtures';
+import { expectKnownBugs } from './support/known-bugs';
 import { login, logout, recordErrorMessage } from './support/sauce';
 
-// Written cases: test-cases.md, Logout section. Run as standard_user.
+// Written cases: test-cases.md, Logout section. Each test runs once per test
+// user; #3 affects every user the same way.
 // Tests marked test.fail() fail today because of a logged bug. Playwright
 // reports them as "expected to fail"; if the bug is fixed, the test passes
 // and Playwright flags it, so the mark can be removed.
@@ -9,8 +11,8 @@ import { login, logout, recordErrorMessage } from './support/sauce';
 const loggedOutMessage = /^Epic sadface: You can only access '\/[\w-]+\.html' when you are logged in\.$/;
 
 test.describe('Logout', () => {
-  test.beforeEach(async ({ page }) => {
-    await login(page);
+  test.beforeEach(async ({ page, user }) => {
+    await login(page, user);
   });
 
   test('LOGOUT-01: Log out from the menu', async ({ page }) => {
@@ -24,8 +26,8 @@ test.describe('Logout', () => {
     await expect(page.locator('[data-test="error"]')).toHaveCount(0);
   });
 
-  test("LOGOUT-02: Back after logging out doesn't reopen the store", async ({ page }, testInfo) => {
-    test.fail(true, '#3: the message is cut off at the top and bottom');
+  test("LOGOUT-02: Back after logging out doesn't reopen the store", async ({ page, user }, testInfo) => {
+    expectKnownBugs('LOGOUT-02', user);
     await logout(page);
 
     await page.goBack();

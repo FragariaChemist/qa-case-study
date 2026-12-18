@@ -1,4 +1,6 @@
-import { test, expect, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
+import { test, expect } from './support/fixtures';
+import { expectKnownBugs } from './support/known-bugs';
 import {
   VALID_CUSTOMER, login, startCheckout, fillCustomer, checkoutField, addButton, cartBadge, cartIcon, cartRows,
   PRODUCTS, type ProductName,
@@ -6,7 +8,9 @@ import {
 import { pdfLines } from './support/pdf';
 
 // Written cases: test-cases.md, Checkout section (the High cases). Each test
-// starts in a new browser context, so the cart starts empty.
+// starts in a new browser context, so the cart starts empty. Each test runs
+// once per test user and is marked as expected to fail where the user
+// coverage table lists a bug (support/known-bugs.ts).
 
 const overviewRows = (page: Page) => page.locator('[data-test="cart-list"] [data-test="inventory-item"]');
 
@@ -30,11 +34,12 @@ async function expectTotals(page: Page, itemTotal: string, tax: string, total: s
 const receiptDate = (d = new Date()) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
 test.describe('Checkout', () => {
-  test.beforeEach(async ({ page }) => {
-    await login(page);
+  test.beforeEach(async ({ page, user }) => {
+    await login(page, user);
   });
 
-  test('CHECKOUT-01: Place an order for one item, from start to finish', async ({ page }, testInfo) => {
+  test('CHECKOUT-01: Place an order for one item, from start to finish', async ({ page, user }, testInfo) => {
+    expectKnownBugs('CHECKOUT-01', user);
     await startCheckout(page, ['Sauce Labs Bolt T-Shirt']);
 
     await test.step('1. Fill in the valid data set', async () => {
@@ -90,7 +95,8 @@ test.describe('Checkout', () => {
     });
   });
 
-  test('CHECKOUT-02: Totals are right with several items', async ({ page }) => {
+  test('CHECKOUT-02: Totals are right with several items', async ({ page, user }) => {
+    expectKnownBugs('CHECKOUT-02', user);
     const items: ProductName[] = ['Sauce Labs Backpack', 'Sauce Labs Bike Light', 'Sauce Labs Onesie'];
     await startCheckout(page, items);
 
@@ -112,7 +118,8 @@ test.describe('Checkout', () => {
   ] as const;
 
   for (const c of required) {
-    test(`${c.id}: ${c.label} is required`, async ({ page }) => {
+    test(`${c.id}: ${c.label} is required`, async ({ page, user }) => {
+      expectKnownBugs(c.id, user);
       await startCheckout(page, ['Sauce Labs Backpack']);
 
       await test.step(`1. Fill in everything except ${c.label}`, async () => {

@@ -551,7 +551,7 @@ What to expect when a case is run as each of Sauce Demo's test users. The automa
 |---|---|---|---|---|---|
 | LOGIN-01 Log in | – | – | – | – (slow, #24) | – |
 | CART-01 Add from list | – | – | – | – | #25 |
-| CART-02 Add from product page | – | #10 | – | – | – |
+| CART-02 Add from product page | – | #10 | #23 | – | – |
 | CART-03 All six products | – | #8 | #17 | – | – |
 | CART-04 Remove on cart page | – | – | – | – | – |
 | CART-05 Remove on list | – | #12 | #20 | – | – |
@@ -580,5 +580,7 @@ The checkout rows were checked by script on 2026-12-08, for all five users in Ed
 For `problem_user`, #9 makes Last Name type into First Name, so any case that fills in the form fails there. For `error_user`, #19 stops anything being typed in Last Name. #22 lets the form continue without it, and then #18 stops Finish. CHECKOUT-01 also uses the Bolt T-Shirt, which these two users can't add to the cart at all (#8, #17), so for them the overview is empty before the form problems even start.
 
 For `performance_glitch_user`, every step that loads the product list takes 4-5 seconds (#24). The cases still pass with a 10-second wait.
+
+For `error_user`, every product page is missing its description (#23, the part that fails to render), so CART-02 fails at step 1. Found when the automated tests were first run for every user on 2026-12-18, in Edge and Firefox.
 
 Bugs that only change how a page looks, such as #13 (every photo is a dog) and #27-#29 (`visual_user` layout), don't stop any step, so they aren't in the table.

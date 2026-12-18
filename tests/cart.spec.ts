@@ -1,20 +1,24 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './support/fixtures';
+import { expectKnownBugs } from './support/known-bugs';
 import {
   PRODUCTS, login, logout, addButton, removeButton, cartBadge, cartIcon, cartRows, cartRow, expectInCart,
 } from './support/sauce';
 
 // Written cases: test-cases.md, Cart section (the High cases). Each test
 // starts in a new browser context, which matches the "new private window"
-// precondition: the cart starts empty.
+// precondition: the cart starts empty. Each test runs once per test user
+// (playwright.config.ts) and is marked as expected to fail where the user
+// coverage table lists a bug (support/known-bugs.ts).
 
 test.describe('Cart', () => {
   // Common precondition: logged in as standard_user, cart icon has no number.
-  test.beforeEach(async ({ page }) => {
-    await login(page);
+  test.beforeEach(async ({ page, user }) => {
+    await login(page, user);
     await expect(cartBadge(page)).toHaveCount(0);
   });
 
-  test('CART-01: Add an item from the product list', async ({ page }) => {
+  test('CART-01: Add an item from the product list', async ({ page, user }) => {
+    expectKnownBugs('CART-01', user);
     const item = page.locator('[data-test="inventory-item"]').filter({ hasText: 'Sauce Labs Backpack' });
     await test.step('1. Find the Backpack: $29.99 and "Add to cart"', async () => {
       await expect(item.locator('[data-test="inventory-item-price"]')).toHaveText('$29.99');
@@ -32,10 +36,13 @@ test.describe('Cart', () => {
     });
   });
 
-  test('CART-02: Add an item from its product page', async ({ page }) => {
+  test('CART-02: Add an item from its product page', async ({ page, user }) => {
+    expectKnownBugs('CART-02', user);
     await test.step("1. Click the Bike Light's name: its own page opens", async () => {
       await page.locator('[data-test="inventory-item-name"]', { hasText: 'Sauce Labs Bike Light' }).click();
       await expect(page).toHaveURL(/\/inventory-item\.html\?id=\d+$/);
+      // The address changes before the page is drawn: wait for the product page itself.
+      await expect(page.locator('[data-test="back-to-products"]')).toBeVisible();
       await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Bike Light');
       await expect(page.locator('[data-test="item-sauce-labs-bike-light-img"]')).toBeVisible();
       await expect(page.locator('[data-test="inventory-item-desc"]')).not.toBeEmpty();
@@ -58,7 +65,8 @@ test.describe('Cart', () => {
     });
   });
 
-  test('CART-03: All six products can be added, and the cart lists them at the right prices', async ({ page }) => {
+  test('CART-03: All six products can be added, and the cart lists them at the right prices', async ({ page, user }) => {
+    expectKnownBugs('CART-03', user);
     await test.step('1. Add all six, top to bottom: each says "Remove", the count reaches 6', async () => {
       for (const [i, p] of PRODUCTS.entries()) {
         await addButton(page, p.name).click();
@@ -73,7 +81,8 @@ test.describe('Cart', () => {
     });
   });
 
-  test('CART-04: Remove an item on the cart page', async ({ page }) => {
+  test('CART-04: Remove an item on the cart page', async ({ page, user }) => {
+    expectKnownBugs('CART-04', user);
     await addButton(page, 'Sauce Labs Backpack').click();
     await addButton(page, 'Sauce Labs Onesie').click();
 
@@ -98,7 +107,8 @@ test.describe('Cart', () => {
     });
   });
 
-  test('CART-05: Remove an item on the product list', async ({ page }) => {
+  test('CART-05: Remove an item on the product list', async ({ page, user }) => {
+    expectKnownBugs('CART-05', user);
     await addButton(page, 'Sauce Labs Backpack').click();
     await addButton(page, 'Sauce Labs Onesie').click();
 
@@ -114,17 +124,19 @@ test.describe('Cart', () => {
     });
   });
 
-  test('CART-10: The cart belongs to the user: the next user starts with an empty cart', async ({ page }) => {
-    test.fail(true, "#32: the next user gets the previous user's cart (step 2)");
+  test('CART-10: The cart belongs to the user: the next user starts with an empty cart', async ({ page, user }) => {
+    expectKnownBugs('CART-10', user);
+    // The second customer is visual_user, or standard_user when the first one is visual_user.
+    const secondUser = user === 'visual_user' ? 'standard_user' : 'visual_user';
 
     await test.step('1. Add the Backpack and the Bike Light: count 2', async () => {
       await addButton(page, 'Sauce Labs Backpack').click();
       await addButton(page, 'Sauce Labs Bike Light').click();
       await expect(cartBadge(page)).toHaveText('2');
     });
-    await test.step('2. Log out, log in as visual_user: no count, all "Add to cart"', async () => {
+    await test.step(`2. Log out, log in as ${secondUser}: no count, all "Add to cart"`, async () => {
       await logout(page);
-      await login(page, 'visual_user');
+      await login(page, secondUser);
       await expect(cartBadge(page)).toHaveCount(0);
       for (const p of PRODUCTS) await expect(addButton(page, p.name)).toBeVisible();
     });
@@ -134,7 +146,8 @@ test.describe('Cart', () => {
     });
   });
 
-  test('CART-11: Checkout from the cart opens the information page', async ({ page }) => {
+  test('CART-11: Checkout from the cart opens the information page', async ({ page, user }) => {
+    expectKnownBugs('CART-11', user);
     await addButton(page, 'Sauce Labs Backpack').click();
 
     await test.step('1. Open the cart: the Backpack and a Checkout button', async () => {
@@ -152,8 +165,8 @@ test.describe('Cart', () => {
     });
   });
 
-  test("CART-12: Checkout can't be started with an empty cart", async ({ page }) => {
-    test.fail(true, '#16: checkout starts with an empty cart (step 2)');
+  test("CART-12: Checkout can't be started with an empty cart", async ({ page, user }) => {
+    expectKnownBugs('CART-12', user);
 
     await test.step('1. Open the cart: no items', async () => {
       await cartIcon(page).click();
