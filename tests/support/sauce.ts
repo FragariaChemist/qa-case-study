@@ -1,54 +1,75 @@
 import { expect, type Page, type TestInfo } from '@playwright/test';
 
+// Shared steps and page parts for the Sauce Demo tests, used by every spec
+// file. page.getByTestId('x') finds the element with data-test="x" (set up in
+// playwright.config.ts).
+
 export const PASSWORD = 'secret_sauce';
 
+// ---------------------------------------------------------------------------
+// Log in and log out
+// ---------------------------------------------------------------------------
+
 /** Log in from the login page and wait for the product list. */
-export async function login(page: Page, user = 'standard_user') {
+export async function login(page: Page, user: string) {
   await page.goto('/');
-  await page.locator('[data-test="username"]').fill(user);
-  await page.locator('[data-test="password"]').fill(PASSWORD);
-  await page.locator('[data-test="login-button"]').click();
+  await page.getByTestId('username').fill(user);
+  await page.getByTestId('password').fill(PASSWORD);
+  await page.getByTestId('login-button').click();
   await expect(page).toHaveURL(/\/inventory\.html$/);
 }
 
-/** Menu > Logout. */
+/** Menu > Logout, and wait for the login page. */
 export async function logout(page: Page) {
   await page.getByRole('button', { name: 'Open Menu' }).click();
-  await page.locator('[data-test="logout-sidebar-link"]').click();
+  await page.getByTestId('logout-sidebar-link').click();
   await expect(page).toHaveURL('https://www.saucedemo.com/');
 }
 
+// ---------------------------------------------------------------------------
+// The red error message on the login page
+// ---------------------------------------------------------------------------
+
 /**
- * Measure the login error message against the red box around it.
- * The box is a fixed height, so a long message spills out above and below it
- * as white text on a white page (#3, #7). "fits" is true when every line of
- * the text is inside the red box.
+ * Measure the login page's error message against the red box around it.
+ *
+ * The red box is a fixed 45px tall, and each line of text is about 20px. Two
+ * lines fit; a third spills out above and below the box as white text on a
+ * white page, so it can't be read (#3, #7). `fits` is true when all of the
+ * text is inside the box.
  */
 export async function measureErrorMessage(page: Page) {
-  const message = page.locator('[data-test="error"]');
+  const message = page.getByTestId('error');
   await expect(message).toBeVisible();
-  return message.evaluate((el) => {
-    const box = el.parentElement!.getBoundingClientRect();
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const text = range.getBoundingClientRect();
-    const lineHeight = parseFloat(getComputedStyle(el).lineHeight);
+
+  // This part runs inside the browser, where the page's layout can be measured.
+  return message.evaluate((element) => {
+    const redBox = element.parentElement!.getBoundingClientRect();
+    const textRange = document.createRange();
+    textRange.selectNodeContents(element);
+    const text = textRange.getBoundingClientRect();
+    const lineHeight = parseFloat(getComputedStyle(element).lineHeight);
     return {
-      text: el.textContent ?? '',
+      text: element.textContent ?? '',
       lines: Math.round(text.height / lineHeight),
-      boxHeight: Math.round(box.height),
+      boxHeight: Math.round(redBox.height),
       textHeight: Math.round(text.height),
-      fits: text.top >= box.top - 1 && text.bottom <= box.bottom + 1,
+      // Allow 1px either way for rounding.
+      fits: text.top >= redBox.top - 1 && text.bottom <= redBox.bottom + 1,
     };
   });
 }
 
-/** Record the message and a picture of the login form in the report. */
+/**
+ * Measure the error message (see above), and record it in the report: its
+ * exact text, whether it fits, and a picture of the login form.
+ */
 export async function recordErrorMessage(page: Page, testInfo: TestInfo, label: string) {
   const m = await measureErrorMessage(page);
+  const fitsOrNot = m.fits ? 'fits' : 'cut off';
   testInfo.annotations.push({
     type: 'message',
-    description: `${label}: "${m.text}" (${m.lines} lines, text ${m.textHeight}px in a ${m.boxHeight}px box, ${m.fits ? 'fits' : 'cut off'})`,
+    description: `${label}: "${m.text}" (${m.lines} lines, text ${m.textHeight}px in a ${m.boxHeight}px box, ${fitsOrNot})`,
   });
   await testInfo.attach(`${label} - login form`, {
     body: await page.locator('.login-box').screenshot(),
@@ -57,7 +78,11 @@ export async function recordErrorMessage(page: Page, testInfo: TestInfo, label: 
   return m;
 }
 
-/** The six products and their prices (test-cases.md, Cart section). */
+// ---------------------------------------------------------------------------
+// Products and the cart
+// ---------------------------------------------------------------------------
+
+/** The six products, top to bottom on the list, and their prices (test-cases.md, Cart section). */
 export const PRODUCTS = [
   { name: 'Sauce Labs Backpack', price: '$29.99' },
   { name: 'Sauce Labs Bike Light', price: '$9.99' },
@@ -67,57 +92,85 @@ export const PRODUCTS = [
   { name: 'Test.allTheThings() T-Shirt (Red)', price: '$15.99' },
 ] as const;
 
+/** One of the product names above. A misspelt name is flagged by the editor. */
 export type ProductName = (typeof PRODUCTS)[number]['name'];
 
-/** The site's id for a product's buttons, e.g. "sauce-labs-bike-light". */
-const slug = (name: ProductName) => name.toLowerCase().replace(/ /g, '-');
-
-/** A product's "Add to cart" / "Remove" button on the product list. */
-export const addButton = (page: Page, name: ProductName) => page.locator(`[data-test="add-to-cart-${slug(name)}"]`);
-export const removeButton = (page: Page, name: ProductName) => page.locator(`[data-test="remove-${slug(name)}"]`);
-
-/** The number on the cart icon, and the icon itself. */
-export const cartBadge = (page: Page) => page.locator('[data-test="shopping-cart-badge"]');
-export const cartIcon = (page: Page) => page.locator('[data-test="shopping-cart-link"]');
-
-/** The rows of the cart page. */
-export const cartRows = (page: Page) => page.locator('[data-test="cart-list"] [data-test="inventory-item"]');
-export const cartRow = (page: Page, name: ProductName) =>
-  cartRows(page).filter({ has: page.locator('[data-test="inventory-item-name"]', { hasText: name }) });
-
-/** One cart row shows the product once, at its price, quantity 1. */
-export async function expectInCart(page: Page, name: ProductName) {
-  const row = cartRow(page, name);
-  await expect(row).toHaveCount(1);
-  await expect(row.locator('[data-test="item-quantity"]')).toHaveText('1');
-  const price = PRODUCTS.find((p) => p.name === name)!.price;
-  await expect(row.locator('[data-test="inventory-item-price"]')).toHaveText(price);
+export function priceOf(name: ProductName) {
+  return PRODUCTS.find((product) => product.name === name)!.price;
 }
 
-/** The valid data set for the checkout information page. */
-export const VALID_CUSTOMER = { firstName: 'Test', lastName: 'Customer', postalCode: '12345' };
+/**
+ * A product's "Add to cart" and "Remove" buttons on the product list. The
+ * site names them after the product: "Sauce Labs Bike Light" has
+ * data-test="add-to-cart-sauce-labs-bike-light".
+ */
+export function addButton(page: Page, name: ProductName) {
+  return page.getByTestId(`add-to-cart-${name.toLowerCase().replaceAll(' ', '-')}`);
+}
+export function removeButton(page: Page, name: ProductName) {
+  return page.getByTestId(`remove-${name.toLowerCase().replaceAll(' ', '-')}`);
+}
 
-export const checkoutField = (page: Page, field: keyof typeof VALID_CUSTOMER) => page.locator(`[data-test="${field}"]`);
+/** The cart icon (top right), and the number on it. */
+export const cartIcon = (page: Page) => page.getByTestId('shopping-cart-link');
+export const cartBadge = (page: Page) => page.getByTestId('shopping-cart-badge');
 
 /**
- * Checkout common precondition: add the items from the product list, open
- * the cart and click Checkout. Ends on "Checkout: Your Information" with
- * every field empty.
+ * The items listed on the cart page. The checkout overview lists its items
+ * the same way, so these work there too.
+ */
+export const listedItems = (page: Page) => page.getByTestId('cart-list').getByTestId('inventory-item');
+
+export function listedItem(page: Page, name: ProductName) {
+  return listedItems(page).filter({ has: page.getByTestId('inventory-item-name').filter({ hasText: name }) });
+}
+
+/** The product is listed once, with quantity 1, at its price. */
+export async function expectListed(page: Page, name: ProductName) {
+  const item = listedItem(page, name);
+  await expect(item).toHaveCount(1);
+  await expect(item.getByTestId('item-quantity')).toHaveText('1');
+  await expect(item.getByTestId('inventory-item-price')).toHaveText(priceOf(name));
+}
+
+// ---------------------------------------------------------------------------
+// Checkout
+// ---------------------------------------------------------------------------
+
+/** The three fields on "Checkout: Your Information" (their data-test names). */
+export type CustomerField = 'firstName' | 'lastName' | 'postalCode';
+const CUSTOMER_FIELDS: CustomerField[] = ['firstName', 'lastName', 'postalCode'];
+
+/** The valid data set (test-cases.md, Checkout section). */
+export const VALID_CUSTOMER = { firstName: 'Test', lastName: 'Customer', postalCode: '12345' };
+
+/**
+ * The checkout precondition: add the items from the product list, open the
+ * cart and click Checkout. Ends on "Checkout: Your Information" with every
+ * field empty.
  */
 export async function startCheckout(page: Page, items: ProductName[]) {
-  for (const name of items) await addButton(page, name).click();
+  for (const name of items) {
+    await addButton(page, name).click();
+  }
   await cartIcon(page).click();
-  await page.locator('[data-test="checkout"]').click();
-  await expect(page.locator('[data-test="title"]')).toHaveText('Checkout: Your Information');
-  for (const field of Object.keys(VALID_CUSTOMER) as (keyof typeof VALID_CUSTOMER)[]) {
-    await expect(checkoutField(page, field)).toHaveValue('');
+  await page.getByTestId('checkout').click();
+  await expect(page.getByTestId('title')).toHaveText('Checkout: Your Information');
+  for (const field of CUSTOMER_FIELDS) {
+    await expect(page.getByTestId(field)).toHaveValue('');
   }
 }
 
-/** Type the given values into the information page; leave out a field to leave it empty. */
-export async function fillCustomer(page: Page, values: Partial<typeof VALID_CUSTOMER>) {
-  for (const [field, value] of Object.entries(values) as [keyof typeof VALID_CUSTOMER, string][]) {
-    await checkoutField(page, field).fill(value);
-    await expect(checkoutField(page, field)).toHaveValue(value);
+/**
+ * Type into the information page and check each value shows. A field that
+ * isn't given is left empty, for example:
+ *   fillCustomer(page, { lastName: 'Customer', postalCode: '12345' })
+ */
+export async function fillCustomer(page: Page, values: { [field in CustomerField]?: string }) {
+  for (const field of CUSTOMER_FIELDS) {
+    const value = values[field];
+    if (value === undefined) continue;
+    await page.getByTestId(field).fill(value);
+    await expect(page.getByTestId(field)).toHaveValue(value);
   }
 }

@@ -1,16 +1,17 @@
 import { test as base } from '@playwright/test';
 
-/** The Sauce Demo test users the suite runs as (see playwright.config.ts). */
-export const USERS = ['standard_user', 'problem_user', 'error_user', 'performance_glitch_user', 'visual_user'] as const;
-export type User = (typeof USERS)[number];
+/** The Sauce Demo test users the suite logs in as. */
+export type User = 'standard_user' | 'problem_user' | 'error_user' | 'performance_glitch_user' | 'visual_user';
 
 /**
- * `user` is the account the test logs in as. Each Playwright project sets it,
- * so the same tests run once per user.
+ * Playwright's `test`, plus one extra setting: `user`, the account the test
+ * logs in as. Each project in playwright.config.ts sets it, which is how the
+ * same tests run once per user. A test reads it like `page`:
+ *
+ *   test('...', async ({ page, user }) => { await login(page, user); });
  */
 export const test = base.extend<{ user: User }>({
   user: ['standard_user', { option: true }],
 });
 
 export { expect } from '@playwright/test';
-

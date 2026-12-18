@@ -2,15 +2,18 @@ import { test } from '@playwright/test';
 import type { User } from './fixtures';
 
 /**
- * The user coverage table from test-cases.md: which logged bug stops each
- * High case for each user. "all" means every user. A test with a bug here is
- * marked as expected to fail. Keep this in step with the table.
+ * Which logged bug stops each case for each user: the "User coverage" table
+ * at the end of test-cases.md. Keep the two in step.
  *
- * Bugs that depend on the browser or the step (LOGIN-05: #1 Edge, #7
- * Firefox; LOGOUT-03: the cart page message fits) are marked in the test
- * itself instead.
+ * For each case, list the users it fails for and why, starting with the
+ * issue number. `all` means every user. A case or user that isn't listed has
+ * no known bug, so its test is expected to pass.
+ *
+ * Bugs that depend on the browser or on one step are marked in the test
+ * itself instead: LOGIN-05 (#1 in Edge, #7 in Firefox) and LOGOUT-03 (#3,
+ * except on the cart page).
  */
-const KNOWN_BUGS: Record<string, Partial<Record<User | 'all', string>>> = {
+const KNOWN_BUGS: { [caseId: string]: { [user in User | 'all']?: string } } = {
   'CART-01': { visual_user: '#25: wrong prices on the product list' },
   'CART-02': {
     problem_user: "#10: the product page's Add to cart does nothing",
@@ -46,9 +49,14 @@ const KNOWN_BUGS: Record<string, Partial<Record<User | 'all', string>>> = {
   'LOGOUT-02': { all: '#3: the message is cut off at the top and bottom' },
 };
 
-/** Mark the current test as expected to fail if a logged bug stops this case for this user. */
+/**
+ * Call at the start of a test. If KNOWN_BUGS lists a bug for this case and
+ * user, the test is marked as expected to fail (see tests/README.md).
+ */
 export function expectKnownBugs(caseId: string, user: User) {
   const bugs = KNOWN_BUGS[caseId] ?? {};
   const reason = bugs.all ?? bugs[user];
-  test.fail(!!reason, `${caseId} as ${user}: ${reason}`);
+  if (reason) {
+    test.fail(true, `${caseId} as ${user}: ${reason}`);
+  }
 }
