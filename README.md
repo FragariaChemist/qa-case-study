@@ -52,3 +52,10 @@ The most serious findings:
   - **Run:** `npm test` runs everything, about 6 minutes. For a quick try, `npx playwright test --project=edge --project=firefox` runs only `standard_user`. `npm run report` opens the report
 - Bugs are logged as [GitHub Issues](../../issues)
 - [Screenshots](screenshots/) of the findings, one folder per session or charter. Each file name starts with its issue number
+
+## What's left
+The testing set out in the [test plan](test-plan.md) is finished. What isn't covered:
+- **Questions [#5](../../issues/5) and [#35](../../issues/35) are open.** They need an answer from a product owner, which a practice site doesn't have. [CHECKOUT-11](test-cases.md) has no verdict for the same reason (question #5).
+- **The 14 Medium and Low cases are manual only.** The plan automates the High-priority cases. The Medium cases were run in Edge, not Firefox.
+- **Edge and Firefox only.** Chrome, Safari and mobile weren't tested. Edge is built on the same engine as Chrome.
+- **Sauce Demo can change.** It's a public site I don't control. Every result and bug has its date and browser, and the automated tests re-check the site each time they run.
