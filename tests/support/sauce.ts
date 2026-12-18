@@ -93,3 +93,31 @@ export async function expectInCart(page: Page, name: ProductName) {
   const price = PRODUCTS.find((p) => p.name === name)!.price;
   await expect(row.locator('[data-test="inventory-item-price"]')).toHaveText(price);
 }
+
+/** The valid data set for the checkout information page. */
+export const VALID_CUSTOMER = { firstName: 'Test', lastName: 'Customer', postalCode: '12345' };
+
+export const checkoutField = (page: Page, field: keyof typeof VALID_CUSTOMER) => page.locator(`[data-test="${field}"]`);
+
+/**
+ * Checkout common precondition: add the items from the product list, open
+ * the cart and click Checkout. Ends on "Checkout: Your Information" with
+ * every field empty.
+ */
+export async function startCheckout(page: Page, items: ProductName[]) {
+  for (const name of items) await addButton(page, name).click();
+  await cartIcon(page).click();
+  await page.locator('[data-test="checkout"]').click();
+  await expect(page.locator('[data-test="title"]')).toHaveText('Checkout: Your Information');
+  for (const field of Object.keys(VALID_CUSTOMER) as (keyof typeof VALID_CUSTOMER)[]) {
+    await expect(checkoutField(page, field)).toHaveValue('');
+  }
+}
+
+/** Type the given values into the information page; leave out a field to leave it empty. */
+export async function fillCustomer(page: Page, values: Partial<typeof VALID_CUSTOMER>) {
+  for (const [field, value] of Object.entries(values) as [keyof typeof VALID_CUSTOMER, string][]) {
+    await checkoutField(page, field).fill(value);
+    await expect(checkoutField(page, field)).toHaveValue(value);
+  }
+}

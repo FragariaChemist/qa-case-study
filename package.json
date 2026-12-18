@@ -18,7 +18,8 @@
   },
   "homepage": "https://github.com/FragariaChemist/qa-case-study#readme",
   "devDependencies": {
-    "@playwright/test": "^1.66.1"
+    "@playwright/test": "^1.66.1",
+    "pdfjs-dist": "^6.5.438"
   },
   "private": true
 }
