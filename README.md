@@ -46,6 +46,9 @@ The most serious findings:
 - [Test cases](test-cases.md): 36 written test cases for login, cart, checkout and logout, with a table of which known bug stops each case for each test user
 - [Edge test run](test-run-edge.md): the written cases run by hand in Edge. 28 passed, 7 failed because of bugs already logged, and 1 has no verdict until a question is answered
 - [Firefox test run](test-run-firefox.md): the 22 High-priority cases run by hand in Firefox. 17 passed and 5 failed because of bugs already logged. No new findings
-- [Automated tests](tests/): Playwright tests for all 22 High-priority cases, run in Edge and Firefox. The whole suite runs for each of the five test users, and every result is checked against the user coverage table in the test cases. Each test step matches a step of the written case. Cases that fail because of a logged bug are marked as expected failures, so the suite stays green and flags a test when its bug is fixed. Run them with `npm install`, then `npm test`, and open the report with `npm run report`
+- [Automated tests](tests/): Playwright tests for all 22 High-priority cases, run in Edge and Firefox. The whole suite runs for each of the five test users, and every result is checked against the user coverage table in the test cases. Each test step matches a step of the written case. Cases that fail because of a logged bug are marked as expected failures, so the suite stays green and flags a test when its bug is fixed.
+  - **You need:** Node.js and Microsoft Edge (the tests use the Edge that's installed on the computer)
+  - **Set up once:** `npm install`, then `npx playwright install firefox` (downloads the Firefox the tests use)
+  - **Run:** `npm test` runs everything, about 6 minutes. For a quick try, `npx playwright test --project=edge --project=firefox` runs only `standard_user`. `npm run report` opens the report
 - Bugs are logged as [GitHub Issues](../../issues)
 - [Screenshots](screenshots/) of the findings, one folder per session or charter. Each file name starts with its issue number
